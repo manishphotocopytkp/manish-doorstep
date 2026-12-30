@@ -345,7 +345,7 @@
       const hasOff = mrp > p.price && p.price > 0;
       const offPct = hasOff ? Math.round(((mrp - p.price) / mrp) * 100) : 0;
       return `
-        <div class="card ${qty > 0 ? 'in-cart' : ''} ${out ? 'out-stock' : ''}">
+        <div class="card ${qty > 0 ? 'in-cart' : ''}${out ? 'out-stock' : ''}">
           <div>
             <div class="img-box">
               ${p.photo ? `<img src="${p.photo}" alt="${p.name}" loading="lazy">` : catIcon(p.category)}
@@ -478,50 +478,7 @@
     updateUI();
     closeCart();
     document.getElementById('doneBox').innerHTML =
-      `<strong>ऑर्डर ID:</strong> ${order.id}<br>` +
-      `<strong>नाम:</strong> ${order.customerName}<br>` +
-      `<strong>मोबाइल:</strong> ${order.phone}<br>` +
-      `<strong>पता:</strong> ${order.address}<br>` +
+      `<strong>ऑर्डर ID:</strong> ${order.id}<br>` + `<strong>नाम:</strong> ${order.customerName}<br>` +
+      `<strong>मोबाइल:</strong> ${order.phone}<br>` + `<strong>पता:</strong> ${order.address}<br>` +
       `<strong>पेमेंट:</strong> ${order.paymentMode} (${order.utr})<br>` +
-      `<strong>कुल रकम:</strong> ₹${order.totalAmount}`;
-    document.getElementById('doneModal').classList.add('open');
-    toast('✅ ऑर्डर कन्फर्म हो गया!');
-  }
-
-  function sendWhatsApp() {
-    if (!lastOrder) return;
-    const o = lastOrder;
-    const lines = o.items.map(i => `• ${i.name} x ${i.qty} = ₹${i.price * i.qty}`).join('\n');
-    const msg = `नमस्ते मनीष फोटोकॉपी,\nनया ऑर्डर:\n🆔 ${o.id}\n👤 ${o.customerName}\n📞 ${o.phone}\n📍 ${o.address}\n💳 ${o.paymentMode} (${o.utr})\n\n${lines}\n\n💰 कुल: ₹${o.totalAmount}`;
-    window.open(`https://wa.me/${ORDER_WA}?text=${encodeURIComponent(msg)}`, '_blank');
-  }
-
-  async function syncCatalog() {
-    try {
-      const r = await fetch(`${ORDER_SYNC_URL}?action=PUBLIC_CATALOG&t=${Date.now()}`);
-      const d = await r.json();
-      if (d && d.ok) {
-        if (d.shopOnline === false) {
-          document.getElementById('closedBanner').style.display = 'block';
-          if (d.shopStatusMessage) document.getElementById('closedBanner').textContent = '🔴 ' + d.shopStatusMessage;
-        }
-        if (Array.isArray(d.items) && d.items.length > 0) {
-          d.items.forEach(item => {
-            const idx = PRODUCTS.findIndex(x => x.id === item.id || x.name.toLowerCase() === String(item.name || '').toLowerCase());
-            if (idx >= 0) PRODUCTS[idx] = Object.assign({}, PRODUCTS[idx], item);
-            else PRODUCTS.push(item);
-          });
-          renderCats();
-          renderProducts();
-        }
-      }
-    } catch (e) {}
-  }
-
-  renderCats();
-  renderProducts();
-  updateUI();
-  syncCatalog();
-</script>
-</body>
-</html>
+      `<strong>
