@@ -2973,5 +2973,59 @@
   setTimeout(() => pollOrderStatusNotifications(true), 2500);
   setInterval(() => pollOrderStatusNotifications(true), 25000);
 </script>
+  <!-- Firebase Push Notification Setup -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
+<script>
+  const FIREBASE_CFG = {
+    apiKey: "AIzaSyCF7wzo0pniWjyXCYOhoeipMqiGJatFfbs",
+    authDomain: "manish-doorstep.firebaseapp.com",
+    projectId: "manish-doorstep",
+    storageBucket: "manish-doorstep.firebasestorage.app",
+    messagingSenderId: "529141367663",
+    appId: "1:529141367663:web:e82fa7c2210bd7abea9e9a",
+    measurementId: "G-R0FEVRJF0K"
+  };
+  const VAPID_KEY = "BHQuI3sXUojmGBcibcXsdUenkXhzfHkTAzYXBaJJTgpfkweYKP8bErFzBZrPauJDNepixtyeWwcoCnLifgIqmVM";
+
+  firebase.initializeApp(FIREBASE_CFG);
+  const fcm = firebase.messaging();
+
+  async function enablePhoneNotifications(roleLabel) {
+    try {
+      if (!('Notification' in window) || !('serviceWorker' in navigator)) return null;
+      const perm = await Notification.requestPermission();
+      if (perm !== 'granted') return null;
+
+      const reg = await navigator.serviceWorker.register('./firebase-messaging-sw.js');
+      const token = await fcm.getToken({ vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
+      if (token) {
+        localStorage.setItem('mp_fcm_token_' + roleLabel, token);
+        console.log(roleLabel + ' FCM Token:', token);
+      }
+      return token;
+    } catch (err) {
+      console.warn('Notification setup error:', err);
+      return null;
+    }
+  }
+
+  fcm.onMessage((payload) => {
+    const t = payload.notification?.title || 'Manish Photocopy';
+    const b = payload.notification?.body || '';
+    if (Notification.permission === 'granted' && navigator.serviceWorker.ready) {
+      navigator.serviceWorker.ready.then(reg => {
+        reg.showNotification(t, { body: b, vibrate: [200, 100, 200] });
+      });
+    }
+    if (typeof showToast === 'function') showToast(t + ': ' + b);
+  });
+
+  window.addEventListener('load', () => {
+    const isBilldesk = Boolean(document.getElementById('topOnlineOrdersBtn'));
+    enablePhoneNotifications(isBilldesk ? 'admin' : 'customer');
+  });
+</script>
+
 </body>
 </html>
