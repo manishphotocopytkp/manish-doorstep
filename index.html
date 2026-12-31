@@ -1042,6 +1042,20 @@
     color: #ffffff;
   }
 </style>
+
+<style id="compactAccountModalCSS">
+  #myOrdersModal .modal-card { max-width: 410px !important; }
+  #myOrdersModal .modal-hdr { padding: 9px 12px !important; }
+  #myOrdersModal .modal-hdr h3 { font-size: 14px !important; }
+  #myOrdersModal .modal-body { padding: 9px 11px !important; }
+  #myOrdersModal #accPaneAccount .form-inp { padding: 7px 9px !important; font-size: 12.5px !important; border-radius: 8px !important; }
+  #myOrdersModal #accPaneAccount textarea.form-inp { min-height: 46px !important; rows: 2; }
+  #myOrdersModal #accAvatar { width: 34px !important; height: 34px !important; font-size: 14px !important; }
+  #myOrdersModal #accDisplayName { font-size: 13px !important; }
+  #myOrdersModal #accDisplayPhone { font-size: 11px !important; }
+  #myOrdersModal #accDisplayAddr { font-size: 10.5px !important; }
+  #myOrdersModal #accTabBtnAccount, #myOrdersModal #accTabBtnOrders { padding: 7px 8px !important; font-size: 12px !important; border-radius: 8px !important; }
+</style>
 </head>
 <body>
 
@@ -1170,14 +1184,14 @@
         <div style="font-size:13px; font-weight:800; color:#1e293b; margin-bottom:8px;">1️⃣ मोबाइल नंबर और डिलीवरी पता (केवल तोकापाल)</div>
         <div class="form-group">
           <label class="form-label">मोबाइल नंबर (10 अंक) *</label>
-          <input type="tel" id="custPhone" class="form-inp" inputmode="numeric" maxlength="10" placeholder="जैसे: 9876543210" oninput="onCheckoutPhoneInput()">
+          <input type="tel" id="custPhone" class="form-inp" inputmode="numeric" enterkeyhint="next" maxlength="10" placeholder="जैसे: 9876543210" oninput="onCheckoutPhoneInput()" onkeydown="if(event.key==='Enter'){event.preventDefault();const n=document.getElementById('custName');if(n){const m=document.getElementById('manualNameAddrFields');if(m)m.style.display='block';n.focus();}}">
           <div id="phoneLookupHint" class="lookup-hint"></div>
         </div>
 
         <div id="savedAddrCard" class="saved-addr-card">
           <div class="saved-addr-top">
             <span class="saved-addr-tag">✅ सेव किया गया पता (ऑटो लोड)</span>
-            <button type="button" class="edit-addr-btn" onclick="enableAddressEditMode()">✏️ पता बदलें</button>
+            <button type="button" class="edit-addr-btn" onclick="enableAddressEditMode('address')">✏️ पता बदलें</button>
           </div>
           <div id="savedAddrName" style="font-size:14px; font-weight:800; color:#0f172a;"></div>
           <div id="savedAddrText" style="font-size:12.5px; font-weight:600; color:#334155; margin-top:2px;"></div>
@@ -1186,11 +1200,11 @@
         <div id="manualNameAddrFields">
           <div class="form-group">
             <label class="form-label">आपका नाम *</label>
-            <input type="text" id="custName" class="form-inp" placeholder="जैसे: राहुल कुमार">
+            <input type="text" id="custName" class="form-inp" enterkeyhint="next" placeholder="जैसे: राहुल कुमार" onkeydown="if(event.key==='Enter'){event.preventDefault();const a=document.getElementById('custAddress');if(a)a.focus();}">
           </div>
           <div class="form-group">
             <label class="form-label">तोकापाल का पूरा पता / मोहल्ला / लैंडमार्क *</label>
-            <input type="text" id="custAddress" class="form-inp" placeholder="जैसे: मेन रोड, बाजार पारा, स्कूल के पास, तोकापाल">
+            <input type="text" id="custAddress" class="form-inp" enterkeyhint="next" placeholder="जैसे: मेन रोड, बाजार पारा, स्कूल के पास, तोकापाल" onkeydown="if(event.key==='Enter'){event.preventDefault();const nt=document.getElementById('custNote');if(nt)nt.focus();}">
           </div>
         </div>
 
@@ -1268,7 +1282,7 @@
           </div>
           <div class="form-group" style="margin-top:8px;">
             <label class="form-label">भुगतान का UTR / ट्रांज़ैक्शन नंबर *</label>
-            <input type="text" id="custUtr" class="form-inp" placeholder="जैसे: 436218904512 (पेमेंट के बाद मिला नंबर)">
+            <input type="tel" id="custUtr" class="form-inp" inputmode="numeric" maxlength="12" placeholder="12 अंकों का UTR नंबर (जैसे: 436218904512)">
           </div>
           <button type="button" id="manualConfirmBtn" class="wa-order-btn" onclick="submitManualUtrOrder()">
             ✅ पेमेंट हो गया — ऑर्डर कन्फर्म करें
@@ -1358,7 +1372,7 @@
     <div class="modal-body">
       <!-- TAB 1: MY ACCOUNT -->
       <div id="accPaneAccount">
-        <div style="display:flex; align-items:center; gap:12px; padding:12px; border-radius:14px; background:linear-gradient(135deg,#ecfdf5,#f0fdf4); border:1.5px solid #a7f3d0; margin-bottom:12px;">
+        <div style="display:flex; align-items:center; gap:9px; padding:8px 10px; border-radius:11px; background:linear-gradient(135deg,#ecfdf5,#f0fdf4); border:1.5px solid #a7f3d0; margin-bottom:8px;">
           <div id="accAvatar" style="width:48px; height:48px; border-radius:50%; background:linear-gradient(135deg,#059669,#047857); color:#fff; display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:900; flex-shrink:0;">👤</div>
           <div style="min-width:0; flex:1;">
             <div id="accDisplayName" style="font-size:15px; font-weight:900; color:#064e3b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Guest Customer</div>
@@ -1367,7 +1381,7 @@
           </div>
         </div>
 
-        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px;">
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:8px;">
           <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:11px; padding:9px 6px; text-align:center;">
             <div style="font-size:10.5px; font-weight:700; color:#64748b;">Total Orders</div>
             <div id="accStatTotal" style="font-size:16px; font-weight:900; color:#0f172a; margin-top:2px;">0</div>
@@ -1382,22 +1396,22 @@
           </div>
         </div>
 
-        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:13px; padding:12px; margin-bottom:12px;">
-          <div style="font-size:12.5px; font-weight:800; color:#1e293b; margin-bottom:8px;">✏️ Saved Profile &amp; Delivery Address</div>
-          <div style="margin-bottom:8px;">
-            <label style="display:block; font-size:11px; font-weight:700; color:#475569; margin-bottom:3px;">Full Name</label>
-            <input type="text" id="accNameInp" class="form-inp" placeholder="Enter your full name">
+        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:11px; padding:9px 10px; margin-bottom:8px;">
+          <div style="font-size:11.5px; font-weight:800; color:#1e293b; margin-bottom:6px;">✏️ Saved Profile &amp; Delivery Address</div>
+          <div style="margin-bottom:6px;">
+            <label style="display:block; font-size:10.5px; font-weight:700; color:#475569; margin-bottom:2px;">Mobile Number (10 Digits)</label>
+            <input type="tel" id="accPhoneInp" class="form-inp" inputmode="numeric" enterkeyhint="next" maxlength="10" placeholder="10-digit mobile number" onkeydown="if(event.key==='Enter'){event.preventDefault();const n=document.getElementById('accNameInp');if(n)n.focus();}">
           </div>
-          <div style="margin-bottom:8px;">
-            <label style="display:block; font-size:11px; font-weight:700; color:#475569; margin-bottom:3px;">Mobile Number (10 Digits)</label>
-            <input type="tel" id="accPhoneInp" class="form-inp" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number">
+          <div style="margin-bottom:6px;">
+            <label style="display:block; font-size:10.5px; font-weight:700; color:#475569; margin-bottom:2px;">Full Name</label>
+            <input type="text" id="accNameInp" class="form-inp" enterkeyhint="next" placeholder="Enter your full name" onkeydown="if(event.key==='Enter'){event.preventDefault();const a=document.getElementById('accAddrInp');if(a)a.focus();}">
           </div>
-          <div style="margin-bottom:10px;">
-            <label style="display:block; font-size:11px; font-weight:700; color:#475569; margin-bottom:3px;">Tokapal Delivery Address</label>
+          <div style="margin-bottom:7px;">
+            <label style="display:block; font-size:10.5px; font-weight:700; color:#475569; margin-bottom:2px;">Tokapal Delivery Address</label>
             <textarea id="accAddrInp" class="form-inp" rows="2" placeholder="House / Para / Near Landmark, Tokapal"></textarea>
           </div>
           <button type="button" onclick="saveAccountProfileFromModal()"
-            style="width:100%; border:none; border-radius:10px; padding:10px 12px; font-size:13.5px; font-weight:800; color:#fff; background:linear-gradient(135deg,#059669,#047857); cursor:pointer;">
+            style="width:100%; border:none; border-radius:9px; padding:8px 10px; font-size:12.5px; font-weight:800; color:#fff; background:linear-gradient(135deg,#059669,#047857); cursor:pointer;">
             💾 Save My Account Details
           </button>
         </div>
@@ -1997,20 +2011,25 @@
     document.getElementById('tokapalConfirm').checked = true;
   }
 
-  function enableAddressEditMode() {
+  function enableAddressEditMode(focusTarget = 'name') {
     const card = document.getElementById('savedAddrCard');
     const fields = document.getElementById('manualNameAddrFields');
     if (card) card.style.display = 'none';
     if (fields) fields.style.display = 'block';
-    const addrInp = document.getElementById('custAddress');
-    if (addrInp) { addrInp.focus(); addrInp.select(); }
+    if (focusTarget === 'address') {
+      const addrInp = document.getElementById('custAddress');
+      if (addrInp) { addrInp.focus(); addrInp.select(); }
+    } else if (focusTarget === 'name') {
+      const nameInp = document.getElementById('custName');
+      if (nameInp) { nameInp.focus(); }
+    }
   }
 
   function loadCustomerProfile() {
     try {
       const p = JSON.parse(localStorage.getItem('mp_cust_profile_v1') || 'null');
       if (!p) {
-        enableAddressEditMode();
+        enableAddressEditMode(false);
         return;
       }
       if (p.phone && !document.getElementById('custPhone').value) {
@@ -2021,7 +2040,7 @@
       } else {
         if (p.name && !document.getElementById('custName').value) document.getElementById('custName').value = p.name;
         if (p.addr && !document.getElementById('custAddress').value) document.getElementById('custAddress').value = p.addr;
-        enableAddressEditMode();
+        enableAddressEditMode(false);
       }
     } catch (e) {}
   }
@@ -2048,7 +2067,7 @@
         const addrEl = document.getElementById('custAddress');
         if (nameEl) nameEl.value = '';
         if (addrEl) addrEl.value = '';
-        enableAddressEditMode();
+        enableAddressEditMode('name');
         if (hintEl) hintEl.textContent = '';
       }
       return;
@@ -2952,7 +2971,7 @@
     const codFeeApplied = Number(draft.subtotal || 0) >= FREE_COD_MIN ? 0 : COD_EXTRA_FEE;
     draft.codFee = codFeeApplied;
     draft.totalAmount = Number(draft.totalAmount || 0) + codFeeApplied;
-    finalizeConfirmedOrder(draft, false);
+    requestOrderConfirmationPopup(draft, false);
   }
 
   function startOneTapUpiPayment() {
@@ -2998,14 +3017,19 @@
   function submitManualUtrOrder() {
     const draft = validateAndBuildOrderDraft();
     if (!draft) return;
-    const utr = (document.getElementById('custUtr').value || '').trim();
-    if (utr.length < 6) {
-      alert('कृपया प्रीपेड UPI भुगतान का सही UTR / ट्रांज़ैक्शन नंबर डालें (Cash on Delivery उपलब्ध नहीं है)।');
+    const rawUtr = (document.getElementById('custUtr').value || '').trim();
+    const utrDigits = rawUtr.replace(/\D/g, '');
+    if (utrDigits.length !== 12) {
+      alert('कृपया सही 12 अंकों का UPI UTR / ट्रांज़ैक्शन नंबर डालें (जैसे: 436218904512)।');
       document.getElementById('custUtr').focus();
       return;
     }
-    draft.utr = utr;
-    finalizeConfirmedOrder(draft, false);
+    draft.paymentMode = 'UPI';
+    draft.utr = utrDigits;
+    draft.status = 'CONFIRMED';
+    draft.autoConfirmedByUtr = true;
+    draft.utrVerified = false;
+    requestOrderConfirmationPopup(draft, true);
   }
 
   function finalizeConfirmedOrder(order, isAutoConfirmed) {
@@ -4075,5 +4099,66 @@
     </div>
   </div>
 </div>
+
+<!-- Pre-Submit Order Confirmation Popup (Prevents Accidental Orders) -->
+<div id="placeOrderConfirmModal" class="modal-bg" style="z-index:85;" onclick="if(event.target===this){closePlaceOrderConfirmModal();}">
+  <div class="modal-card" style="max-width:360px;">
+    <div class="modal-hdr" style="background:#0f172a; padding:10px 13px;">
+      <h3 style="font-size:14px;">⚠️ ऑर्डर पक्का करें?</h3>
+      <button type="button" class="close-btn" onclick="closePlaceOrderConfirmModal()">✕</button>
+    </div>
+    <div class="modal-body" style="padding:12px 13px;">
+      <div style="font-size:12px; color:#334155; margin-bottom:8px;">कृपया ऑर्डर भेजने से पहले जानकारी एक बार जांच लें:</div>
+      <div id="pocDetailsBox" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:9px 10px; font-size:12px; color:#0f172a; line-height:1.5; margin-bottom:11px;"></div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" onclick="closePlaceOrderConfirmModal()"
+          style="flex:1; border:1px solid #cbd5e1; background:#f1f5f9; color:#334155; border-radius:9px; padding:9px 8px; font-size:12.5px; font-weight:800; cursor:pointer;">
+          ← वापस जांचें
+        </button>
+        <button type="button" id="pocYesBtn" onclick="confirmPendingOrderSubmit()"
+          style="flex:1.25; border:none; background:linear-gradient(135deg,#16a34a,#15803d); color:#fff; border-radius:9px; padding:9px 8px; font-size:12.5px; font-weight:800; cursor:pointer;">
+          ✅ हाँ, ऑर्डर भेजें
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  window.__pendingConfirmOrder = null;
+  window.__pendingConfirmAuto = false;
+
+  function requestOrderConfirmationPopup(draft, isAutoConfirmed) {
+    window.__pendingConfirmOrder = draft;
+    window.__pendingConfirmAuto = Boolean(isAutoConfirmed);
+    const box = document.getElementById('pocDetailsBox');
+    const isPod = draft.paymentMode === 'POD' || String(draft.utr || '').toUpperCase() === 'PAY ON DELIVERY';
+    const escTxt = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    if (box) {
+      box.innerHTML =
+        '<div><strong>ऑर्डर ID:</strong> ' + escTxt(draft.id) + '</div>' +
+        '<div><strong>नाम:</strong> ' + escTxt(draft.customerName) + ' (' + escTxt(draft.phone) + ')</div>' +
+        '<div><strong>पता:</strong> ' + escTxt(draft.address) + '</div>' +
+        '<div><strong>पेमेंट:</strong> ' + (isPod ? '💵 Pay on Delivery' : ('💳 Prepaid UPI • UTR: ' + escTxt(draft.utr))) + '</div>' +
+        '<div style="margin-top:5px; padding-top:5px; border-top:1px dashed #cbd5e1; font-size:13.5px; color:#15803d;"><strong>कुल रकम: ₹' + Number(draft.totalAmount || 0).toFixed(0) + '</strong> (' + Number(draft.totalQty || 0) + ' आइटम)</div>';
+    }
+    const m = document.getElementById('placeOrderConfirmModal');
+    if (m) m.style.display = 'flex';
+  }
+
+  function closePlaceOrderConfirmModal() {
+    const m = document.getElementById('placeOrderConfirmModal');
+    if (m) m.style.display = 'none';
+    window.__pendingConfirmOrder = null;
+    window.__pendingConfirmAuto = false;
+  }
+
+  function confirmPendingOrderSubmit() {
+    const d = window.__pendingConfirmOrder;
+    const auto = window.__pendingConfirmAuto;
+    closePlaceOrderConfirmModal();
+    if (!d) return;
+    finalizeConfirmedOrder(d, auto);
+  }
+</script>
 </body>
 </html>
