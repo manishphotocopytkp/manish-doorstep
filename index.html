@@ -2942,9 +2942,7 @@
       }
     });
 
-    if (deliveryFee > 0) {
-      orderedItems.push({ name: 'होम डिलीवरी चार्ज (₹100 से कम ऑर्डर)', qty: 1, price: deliveryFee, total: deliveryFee });
-    }
+    // Delivery charge is stored separately in deliveryFee so it never duplicates in receipts or BillDesk
     return {
       id: 'ORD-' + Date.now().toString().slice(-6),
       createdAt: new Date().toISOString(),
@@ -4033,8 +4031,12 @@
 
     var computedSub = 0;
     var rowsHtml = '';
-    if (items.length) {
-      rowsHtml = items.map(function(it) {
+    var displayItems = items.filter(function(it) {
+      var nm = String((it && (it.name || it.title)) || '');
+      return !/होम डिलीवरी|delivery\s*charge/i.test(nm);
+    });
+    if (displayItems.length) {
+      rowsHtml = displayItems.map(function(it) {
         var nm = it.name || it.title || 'Item';
         var qty = Number(it.qty || it.quantity || 1);
         var rate = Number(it.price != null ? it.price : (it.sellPrice != null ? it.sellPrice : (it.rate || 0)));
