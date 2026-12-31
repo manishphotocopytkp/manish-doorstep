@@ -3572,7 +3572,7 @@
   updateNotifBadgeUI();
   fetchPublicCatalogFromCloud();
   setTimeout(() => pollOrderStatusNotifications(true), 2500);
-  setInterval(() => pollOrderStatusNotifications(true), 25000);
+  setInterval(() => { if (document.hidden || !navigator.onLine) return; pollOrderStatusNotifications(true); fetchPublicCatalogFromCloud(); }, 14000);
 
   function openCustomOrderModal() {
     try {
