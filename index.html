@@ -3807,9 +3807,26 @@
         changed = true;
       }
     });
+    // Mirror-Sync Deletions: if BillDesk returned a live catalog (>= 5 items), remove items deleted in BillDesk (or deleted categories)
+    if (cloudItems.length >= 5) {
+      const liveIds = new Set(cloudItems.map(ci => ci && ci.id != null ? String(ci.id) : '').filter(Boolean));
+      const liveNames = new Set(cloudItems.map(ci => ci && ci.name ? String(ci.name).trim().toLowerCase() : '').filter(Boolean));
+      for (let i = PRODUCTS.length - 1; i >= 0; i--) {
+        const p = PRODUCTS[i];
+        if (!p) continue;
+        const pid = String(p.id || '');
+        const pnm = String(p.name || '').trim().toLowerCase();
+        if (!liveIds.has(pid) && !liveNames.has(pnm)) {
+          if (typeof cart !== 'undefined' && cart[p.id]) delete cart[p.id];
+          PRODUCTS.splice(i, 1);
+          changed = true;
+        }
+      }
+    }
     if (changed) {
       renderCategories();
       renderProducts();
+      if (typeof renderLatestArrivalsStrip === 'function') renderLatestArrivalsStrip();
       updateCartUI();
     }
   }
@@ -5247,5 +5264,23 @@ async function submitCustomOrderUtr() {
 })();
 </script>
 
+
+<script id="doorstepLiveCatalogAutoRefreshV5JS">
+(function() {
+  let _lastCatPull = 0;
+  function maybeRefreshCatalog() {
+    const now = Date.now();
+    if (now - _lastCatPull < 15000) return;
+    _lastCatPull = now;
+    if (typeof fetchPublicCatalogFromCloud === 'function' && navigator.onLine) {
+      try { fetchPublicCatalogFromCloud(); } catch (e) {}
+    }
+  }
+  document.addEventListener('visibilitychange', function() {
+    if (document.visibilityState === 'visible') maybeRefreshCatalog();
+  });
+  window.addEventListener('focus', maybeRefreshCatalog);
+})();
+</script>
 </body>
 </html>
