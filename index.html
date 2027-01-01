@@ -1043,18 +1043,114 @@
   }
 </style>
 
+
+<style id="cardOverflowFixCSS">
+  .p-card { overflow: hidden; min-width: 0; }
+  .p-bottom { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
+  .p-price-wrap { min-width: 0; flex: 1 1 auto; overflow: hidden; }
+  .p-price-line { display: flex; align-items: baseline; gap: 4px; flex-wrap: wrap; min-width: 0; }
+  .p-save-txt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .p-add-cart-btn, .stepper, .oos-btn-disabled { flex-shrink: 0; white-space: nowrap; }
+  @media (max-width: 420px) {
+    .p-card { padding: 10px; }
+    .p-price { font-size: 15px; }
+    .p-mrp { font-size: 11px; }
+    .p-add-cart-btn { min-width: 62px; padding: 0 9px; font-size: 11px; }
+  }
+</style>
+
 <style id="compactAccountModalCSS">
-  #myOrdersModal .modal-card { max-width: 410px !important; }
-  #myOrdersModal .modal-hdr { padding: 9px 12px !important; }
-  #myOrdersModal .modal-hdr h3 { font-size: 14px !important; }
-  #myOrdersModal .modal-body { padding: 9px 11px !important; }
-  #myOrdersModal #accPaneAccount .form-inp { padding: 7px 9px !important; font-size: 12.5px !important; border-radius: 8px !important; }
-  #myOrdersModal #accPaneAccount textarea.form-inp { min-height: 46px !important; rows: 2; }
-  #myOrdersModal #accAvatar { width: 34px !important; height: 34px !important; font-size: 14px !important; }
-  #myOrdersModal #accDisplayName { font-size: 13px !important; }
-  #myOrdersModal #accDisplayPhone { font-size: 11px !important; }
-  #myOrdersModal #accDisplayAddr { font-size: 10.5px !important; }
-  #myOrdersModal #accTabBtnAccount, #myOrdersModal #accTabBtnOrders { padding: 7px 8px !important; font-size: 12px !important; border-radius: 8px !important; }
+  #myOrdersModal .modal-card { max-width: 430px !important; border-radius: 18px !important; }
+  #myOrdersModal .modal-hdr { padding: 10px 14px !important; background: linear-gradient(135deg,#065f46,#047857) !important; color:#fff !important; }
+  #myOrdersModal .modal-hdr h3 { font-size: 14.5px !important; color:#fff !important; margin:0 !important; line-height:1.2 !important; }
+  #myOrdersModal .modal-hdr .close-btn { background:rgba(255,255,255,0.16) !important; color:#fff !important; border:1px solid rgba(255,255,255,0.28) !important; min-height:36px !important; padding:4px 10px !important; border-radius:9px !important; font-weight:800 !important; line-height:1.15 !important; }
+  #myOrdersModal .modal-body { padding: 11px 12px 26px !important; -webkit-overflow-scrolling: touch; }
+  #myOrdersModal #accTabBtnAccount, #myOrdersModal #accTabBtnOrders { min-height: 44px !important; padding: 7px 8px !important; font-size: 12.5px !important; border-radius: 10px !important; line-height:1.18 !important; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  #myOrdersModal .form-inp { padding: 10px 12px !important; font-size: 16px !important; border-radius: 10px !important; border: 1.5px solid #cbd5e1 !important; line-height: 1.35 !important; }
+  #myOrdersModal .form-inp:focus { border-color: #059669 !important; box-shadow: 0 0 0 3px rgba(5,150,105,0.15) !important; outline: none !important; }
+  #myOrdersModal textarea.form-inp { min-height: 54px !important; resize: vertical !important; }
+  #myOrdersModal #accAvatar { width: 44px !important; height: 44px !important; font-size: 16px !important; }
+  #myOrdersModal #accDisplayName { font-size: 14.5px !important; }
+  #myOrdersModal #accDisplayPhone { font-size: 12px !important; }
+  #myOrdersModal #accDisplayAddr { font-size: 11.5px !important; }
+  .acc-en-sub { display: block; font-size: 10px; font-weight: 600; opacity: 0.78; line-height: 1.15; margin-top: 1px; letter-spacing: 0.1px; }
+  .acc-addr-pill { flex:1; min-height:42px; border-radius:10px; border:1.5px solid #cbd5e1; background:#fff; color:#334155; font-size:12px; font-weight:800; padding:5px 8px; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.15; transition:all 0.15s; }
+  .acc-addr-pill.active { background:#ecfdf5; border-color:#059669; color:#065f46; box-shadow:0 1px 4px rgba(5,150,105,0.15); }
+  .acc-act-btn { min-height:48px; padding:7px 8px; border-radius:11px; font-size:12.5px; font-weight:800; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; text-decoration:none; text-align:center; box-sizing:border-box; line-height:1.18; }
+</style>
+<style id="homepagePolishV5CSS">
+  /* Clean compact delivery strip */
+  #compactDeliveryStrip { padding: 5px 10px !important; }
+  /* Sticky Search + Category Bar on Scroll (Android & PC) */
+  #stickyHomeControls {
+    position: sticky;
+    top: 48px;
+    z-index: 28;
+    background: rgba(248, 250, 252, 0.96);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 6px 0 4px;
+    margin: -4px 0 8px;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+  }
+  #searchBox.search-input {
+    font-size: 15px !important;
+    padding-right: 36px !important;
+  }
+  @media (max-width: 600px) {
+    #searchBox.search-input { font-size: 16px !important; }
+  }
+  /* Back to Top Floating Button */
+  #backToTopBtn {
+    position: fixed;
+    right: 14px;
+    bottom: 22px;
+    z-index: 42;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1.5px solid #cbd5e1;
+    background: rgba(255, 255, 255, 0.95);
+    color: #0f172a;
+    font-size: 18px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.18s ease, bottom 0.2s ease;
+  }
+  #backToTopBtn.show { display: flex; }
+  #backToTopBtn.cart-up { bottom: 84px; }
+  #backToTopBtn:active { transform: scale(0.92); }
+  /* Free delivery mini progress bar inside bottomBar */
+  .free-ship-track {
+    width: 100%;
+    max-width: 210px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.22);
+    overflow: hidden;
+    margin-top: 4px;
+  }
+  .free-ship-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: #4ade80;
+    transition: width 0.25s ease;
+  }
+  /* PC / Desktop Responsive Enhancements */
+  @media (min-width: 768px) {
+    .container { max-width: 1120px !important; padding-left: 18px !important; padding-right: 18px !important; }
+    .header-row { max-width: 1120px !important; margin: 0 auto !important; }
+    #liveOfferBanner { max-width: 1120px !important; }
+    #productGrid.grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 14px !important; }
+    .bottom-inner { max-width: 1120px !important; }
+    #stickyHomeControls { top: 52px; }
+  }
+  @media (min-width: 1140px) {
+    #productGrid.grid { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+  }
 </style>
 </head>
 <body>
@@ -1066,7 +1162,6 @@
     <div>
       <h1 class="brand-title">MANISH PHOTOCOPY &amp; STATIONERY</h1>
     </div>
-    <span class="hdr-pay-pill" style="background:rgba(220,252,231,0.95); color:#166534; border:1px solid #86efac; border-radius:999px; padding:3px 7px; font-size:10px; font-weight:800; white-space:nowrap; flex-shrink:0; display:inline-flex; align-items:center; gap:3px; box-shadow:0 1px 4px rgba(0,0,0,0.25);">💵 COD • ⚡ UPI</span>
     <div class="hdr-actions">
       <button type="button" id="myOrdersBtn" class="orders-hdr-btn" onclick="openMyAccountModal('account')">👤 Account</button>
       <button type="button" id="notifHdrBtn" class="notif-hdr-btn" onclick="openNotificationsModal()" title="Order Notifications" aria-label="Order Notifications">
@@ -1086,13 +1181,13 @@
 
 <div class="delivery-strip" id="compactDeliveryStrip">
   <div class="deliv-bilingual">
-    <span class="deliv-hi">🚚 तोकापाल होम डिलीवरी: <strong>₹100+ फ्री</strong> • ₹100 से कम पर <strong>₹10</strong></span>
-    <span class="deliv-en">Tokapal Delivery: <strong>Free ₹100+</strong> • <strong>₹10</strong> below ₹100</span>
+    <span class="deliv-hi">🚚 तोकापाल डिलीवरी: <strong>₹100+ फ्री</strong> • नीचे <strong>₹10</strong> &nbsp;|&nbsp; 💵 COD • ⚡ UPI</span>
+    <span class="deliv-en">Tokapal Home Delivery: <strong>Free ₹100+</strong> • ₹10 below ₹100 • COD &amp; UPI</span>
   </div>
-  <div style="display:flex; align-items:center; justify-content:center; gap:8px; width:100%; margin-top:3px;">
+  <div style="display:flex; align-items:center; justify-content:center; gap:8px; width:100%; margin-top:4px; flex-wrap:wrap;">
     <button type="button" id="openCustomReqBtn" onclick="openCustomOrderModal()"
-      style="flex:0 0 auto; padding:4px 12px; border-radius:999px; border:1.5px solid #4f46e5; background:#eef2ff; color:#3730a3; font-size:11px; font-weight:800; cursor:pointer; white-space:nowrap; box-shadow:0 1px 4px rgba(79,70,229,0.14);">
-      📝 कुछ और मंगाएं
+      style="flex:0 0 auto; padding:5px 12px; border-radius:999px; border:1.5px solid #4f46e5; background:#eef2ff; color:#3730a3; font-size:11.5px; font-weight:800; cursor:pointer; white-space:nowrap; box-shadow:0 1px 4px rgba(79,70,229,0.14);">
+      📝 कुछ और मंगाएं <span style="font-size:10px; font-weight:700; opacity:0.8;">(Custom Item)</span>
     </button>
     <span id="liveShopStatusPill" class="live-status-pill on">🟢 सेवा चालू है</span>
   </div>
@@ -1131,28 +1226,62 @@
 </div>
 
 <main class="container">
-  <div id="searchCatOneLineRow">
-    <div class="search-wrap">
-      <span class="search-icon">🔍</span>
-      <input type="search" id="searchBox" class="search-input" enterkeyhint="search" placeholder="Search..." oninput="renderProducts()" onkeydown="if(event.key==='Enter'){this.blur();}">
+  <div id="stickyHomeControls">
+    <div id="searchCatOneLineRow">
+      <div class="search-wrap" style="position:relative;">
+        <span class="search-icon">🔍</span>
+        <input type="search" id="searchBox" class="search-input" enterkeyhint="search"
+          placeholder="सामान खोजें (Copy, Pen, File...) / Search..."
+          oninput="toggleSearchClearBtn(); renderProducts();"
+          onkeydown="if(event.key==='Enter'){this.blur();}">
+        <button type="button" id="searchClearBtn" onclick="clearHomeSearch()" aria-label="Clear search"
+          style="display:none; position:absolute; right:8px; top:50%; transform:translateY(-50%); width:26px; height:26px; border-radius:50%; border:none; background:#e2e8f0; color:#334155; font-size:13px; font-weight:900; cursor:pointer; align-items:center; justify-content:center; padding:0;">✕</button>
+      </div>
+      <span id="productCountPill" class="count-pill"></span>
+      <select id="sortSelect" class="sort-select" onchange="renderProducts()" aria-label="Sort products">
+        <option value="default">🗂️ Default</option>
+        <option value="az">🔤 A to Z</option>
+        <option value="za">🔠 Z to A</option>
+        <option value="modified">🕒 Recent</option>
+        <option value="latest">✨ Latest</option>
+        <option value="price_low">💰 Low–High</option>
+        <option value="price_high">💎 High–Low</option>
+      </select>
     </div>
-    <span id="productCountPill" class="count-pill"></span>
-    <select id="sortSelect" class="sort-select" onchange="renderProducts()" aria-label="Sort products">
-      <option value="default">🗂️ Default</option>
-      <option value="az">🔤 A to Z</option>
-      <option value="za">🔠 Z to A</option>
-      <option value="modified">🕒 Recent</option>
-      <option value="latest">✨ Latest</option>
-      <option value="price_low">💰 Low–High</option>
-      <option value="price_high">💎 High–Low</option>
-    </select>
+    <div id="catBarScrollRow" style="display:flex; align-items:center; margin-bottom:4px;">
+      <div id="catBar" class="cat-bar"></div>
+    </div>
   </div>
-  <div id="catBarScrollRow" style="display:flex; align-items:center; margin-bottom:8px;">
-    <div id="catBar" class="cat-bar"></div>
-  </div>
+  <section id="latestArrivalsSection" style="display:none; margin:4px 0 12px; padding:10px 10px 11px; border-radius:14px; background:linear-gradient(135deg,#eef2ff,#f0fdf4); border:1.5px solid #c7d2fe;">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+      <div>
+        <div style="font-size:13.5px; font-weight:900; color:#1e1b4b; line-height:1.15;">✨ नया सामान (New Arrivals)</div>
+        <div style="font-size:10.5px; font-weight:700; color:#4f46e5;">नई कैटेगरी व ताज़ा जोड़े गए प्रोडक्ट्स</div>
+      </div>
+      <button type="button" onclick="selectCategory('LATEST')"
+        style="padding:5px 10px; border-radius:999px; border:1.5px solid #6366f1; background:#fff; color:#4338ca; font-size:11px; font-weight:800; cursor:pointer; white-space:nowrap;">
+        सभी देखें →
+      </button>
+    </div>
+    <div id="latestArrivalsRail" style="display:flex; gap:9px; overflow-x:auto; padding-bottom:4px; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;"></div>
+  </section>
   <div id="productGrid" class="grid" ontouchstart="var sb=document.getElementById('searchBox'); if(sb && document.activeElement===sb){ sb.blur(); }"></div>
-  <div id="emptyState" class="empty-box" style="display:none;">कोई सामान नहीं मिला। कृपया दूसरा नाम खोजें।</div>
+  <div id="emptyState" class="empty-box" style="display:none; padding:24px 14px;">
+    <div style="font-size:28px; margin-bottom:6px;">🔍</div>
+    <div style="font-size:14px; font-weight:800; color:#0f172a;">कोई सामान नहीं मिला</div>
+    <div style="font-size:11.5px; color:#64748b; margin-top:2px;">No matching item found in catalog</div>
+    <button type="button" onclick="openCustomOrderWithSearch()"
+      style="margin-top:12px; min-height:44px; padding:10px 16px; border:none; border-radius:11px; background:linear-gradient(135deg,#4f46e5,#4338ca); color:#fff; font-size:13px; font-weight:800; cursor:pointer; box-shadow:0 3px 10px rgba(79,70,229,0.28);">
+      📝 लिस्ट में नहीं है? यहाँ से मंगाएं
+      <span style="display:block; font-size:10px; font-weight:600; opacity:0.9; margin-top:1px;">Request Custom Item</span>
+    </button>
+  </div>
 </main>
+
+<!-- Floating Back-to-Top Button -->
+<button type="button" id="backToTopBtn" onclick="window.scrollTo({top:0, behavior:'smooth'})" aria-label="Back to top" title="ऊपर जाएं / Back to top">
+  ⬆️
+</button>
 
 <div id="bottomBar" class="bottom-bar" style="display:none;">
   <div class="bottom-inner">
@@ -1306,14 +1435,14 @@
 <!-- Automatic Order Confirmation Modal (Customer Notification) -->
 <div id="orderConfirmModal" class="modal-bg" style="z-index:65;">
   <div class="modal-card">
-    <div class="modal-hdr" style="background:#065f46;">
-      <h3>🎉 Order Confirmed!</h3>
+    <div class="modal-hdr" id="confirmModalHdr" style="background:#065f46;">
+      <h3 id="confirmModalHdrTitle">🎉 Order Confirmed!</h3>
       <button type="button" class="close-btn" onclick="closeOrderConfirmModal()">Close ✕</button>
     </div>
     <div class="modal-body">
       <div class="confirm-hero">
-        <div class="confirm-icon">✅</div>
-        <h4 class="confirm-title">Your Order Has Been Confirmed!</h4>
+        <div class="confirm-icon" id="confirmModalIcon">✅</div>
+        <h4 class="confirm-title" id="confirmModalTitle">Your Order Has Been Confirmed!</h4>
         <div class="confirm-sub" id="confirmSubMsg">Live notification has been sent to MANISH PHOTOCOPY &amp; STATIONERY (Tokapal). You can also check confirmation alerts anytime in 🔔 Notifications.</div>
       </div>
       <div id="confirmReceiptBox" class="receipt-box"></div>
@@ -1356,88 +1485,143 @@
 <div id="myOrdersModal" class="modal-bg" style="z-index:60;" onclick="if(event.target===this){closeMyOrdersModal();}">
   <div class="modal-card">
     <div class="modal-hdr">
-      <h3>👤 My Account &amp; Order History</h3>
-      <button type="button" class="close-btn" onclick="closeMyOrdersModal()">Close ✕</button>
+      <h3>👤 मेरा अकाउंट व ऑर्डर<span class="acc-en-sub" style="color:#d1fae5; opacity:0.92;">My Account &amp; Orders</span></h3>
+      <button type="button" class="close-btn" onclick="closeMyOrdersModal()">बंद करें ✕<span class="acc-en-sub" style="color:#ecfdf5;">Close</span></button>
     </div>
-    <div style="display:flex; gap:6px; padding:10px 14px 8px; background:#f8fafc; border-bottom:1px solid #e2e8f0;">
+    <div style="display:flex; gap:6px; padding:9px 12px 8px; background:#f8fafc; border-bottom:1px solid #e2e8f0;">
       <button type="button" id="accTabBtnAccount" onclick="switchAccountTab('account')"
-        style="flex:1; padding:9px 10px; border:none; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer; background:#059669; color:#fff;">
-        👤 My Account
+        style="flex:1; border:none; font-weight:800; cursor:pointer; background:#059669; color:#fff;">
+        <span>👤 मेरा अकाउंट</span>
+        <span class="acc-en-sub">My Account</span>
       </button>
       <button type="button" id="accTabBtnOrders" onclick="switchAccountTab('orders')"
-        style="flex:1; padding:9px 10px; border:none; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer; background:#e2e8f0; color:#334155;">
-        📦 Order History (<span id="accTabOrderCount">0</span>)
+        style="flex:1; border:none; font-weight:800; cursor:pointer; background:#e2e8f0; color:#334155;">
+        <span>📦 मेरे ऑर्डर (<span id="accTabOrderCount">0</span>)</span>
+        <span class="acc-en-sub">Order History</span>
       </button>
     </div>
     <div class="modal-body">
-      <!-- TAB 1: MY ACCOUNT -->
+      <!-- TAB 1: MY ACCOUNT (Bilingual Hindi + English Android-Ready v5) -->
       <div id="accPaneAccount">
-        <div style="display:flex; align-items:center; gap:9px; padding:8px 10px; border-radius:11px; background:linear-gradient(135deg,#ecfdf5,#f0fdf4); border:1.5px solid #a7f3d0; margin-bottom:8px;">
-          <div id="accAvatar" style="width:48px; height:48px; border-radius:50%; background:linear-gradient(135deg,#059669,#047857); color:#fff; display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:900; flex-shrink:0;">👤</div>
-          <div style="min-width:0; flex:1;">
-            <div id="accDisplayName" style="font-size:15px; font-weight:900; color:#064e3b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Guest Customer</div>
-            <div id="accDisplayPhone" style="font-size:12px; font-weight:700; color:#047857; margin-top:1px;">Add your mobile number below</div>
-            <div id="accDisplayAddr" style="font-size:11.5px; color:#475569; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">📍 Tokapal, Bastar (C.G.)</div>
+        <!-- Profile Header Card -->
+        <div style="padding:10px 11px; border-radius:13px; background:linear-gradient(135deg,#ecfdf5,#f0fdf4); border:1.5px solid #a7f3d0; margin-bottom:9px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div id="accAvatar" style="border-radius:50%; background:linear-gradient(135deg,#059669,#047857); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:900; flex-shrink:0; box-shadow:0 2px 6px rgba(5,150,105,0.28);">👤</div>
+            <div style="min-width:0; flex:1;">
+              <div id="accDisplayName" style="font-weight:900; color:#064e3b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">नया ग्राहक</div>
+              <div id="accDisplayPhone" style="font-weight:700; color:#047857; margin-top:2px;">नीचे मोबाइल नंबर जोड़ें</div>
+            </div>
+            <button type="button" id="accEditToggleBtn" onclick="toggleAccountEditForm()"
+              style="min-height:38px; padding:5px 10px; border-radius:9px; border:1.5px solid #059669; background:#fff; color:#047857; font-size:12px; font-weight:800; cursor:pointer; flex-shrink:0; line-height:1.15;">
+              ✏️ बदलें<span class="acc-en-sub">Edit</span>
+            </button>
+          </div>
+          <div id="accDisplayAddr" style="color:#334155; margin-top:7px; padding-top:7px; border-top:1px dashed #a7f3d0; line-height:1.35; word-break:break-word;">📍 तोकापाल, बस्तर (छ.ग.)</div>
+          <!-- Saved Address Quick Switcher (Home / Office) -->
+          <div id="accAddrSwitchBar" style="display:none; gap:6px; margin-top:8px;">
+            <button type="button" id="accAddrBtnHome" class="acc-addr-pill active" onclick="selectSavedAddressType('home')">
+              <span>🏠 घर का पता</span><span class="acc-en-sub">Home Address</span>
+            </button>
+            <button type="button" id="accAddrBtnOffice" class="acc-addr-pill" onclick="selectSavedAddressType('office')">
+              <span>🏪 दुकान / ऑफिस</span><span class="acc-en-sub">Shop / Office</span>
+            </button>
           </div>
         </div>
 
-        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:8px;">
-          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:11px; padding:9px 6px; text-align:center;">
-            <div style="font-size:10.5px; font-weight:700; color:#64748b;">Total Orders</div>
-            <div id="accStatTotal" style="font-size:16px; font-weight:900; color:#0f172a; margin-top:2px;">0</div>
+        <!-- Collapsible Profile Edit Form -->
+        <div id="accEditFormWrap" style="display:none; background:#fff; border:1.5px solid #cbd5e1; border-radius:13px; padding:11px; margin-bottom:10px; box-shadow:0 2px 8px rgba(15,23,42,0.05);">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+            <div style="font-size:12.5px; font-weight:900; color:#0f172a; line-height:1.2;">✏️ प्रोफ़ाइल और डिलीवरी पता<span class="acc-en-sub" style="color:#64748b;">Profile &amp; Delivery Address</span></div>
+            <button type="button" id="accCancelEditBtn" onclick="toggleAccountEditForm(false)" style="display:none; background:#f1f5f9; border:1px solid #cbd5e1; color:#475569; border-radius:7px; padding:4px 9px; font-size:11px; font-weight:700; cursor:pointer; line-height:1.15;">बंद करें<span class="acc-en-sub">Cancel</span></button>
           </div>
-          <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:11px; padding:9px 6px; text-align:center;">
-            <div style="font-size:10.5px; font-weight:700; color:#b45309;">Active</div>
-            <div id="accStatActive" style="font-size:16px; font-weight:900; color:#b45309; margin-top:2px;">0</div>
+          <div style="margin-bottom:8px;">
+            <label style="display:block; font-size:11.5px; font-weight:800; color:#334155; margin-bottom:3px;">मोबाइल नंबर (10 अंक) *<span class="acc-en-sub" style="color:#64748b;">Mobile Number (10 Digits)</span></label>
+            <input type="tel" id="accPhoneInp" class="form-inp" inputmode="numeric" enterkeyhint="next" maxlength="10" placeholder="10 अंकों का नंबर / 10-digit mobile" onkeydown="if(event.key==='Enter'){event.preventDefault();const n=document.getElementById('accNameInp');if(n)n.focus();}">
           </div>
-          <div style="background:#ecfdf5; border:1px solid #a7f3d0; border-radius:11px; padding:9px 6px; text-align:center;">
-            <div style="font-size:10.5px; font-weight:700; color:#047857;">Total Spent</div>
-            <div id="accStatSpent" style="font-size:16px; font-weight:900; color:#047857; margin-top:2px;">₹0</div>
+          <div style="margin-bottom:8px;">
+            <label style="display:block; font-size:11.5px; font-weight:800; color:#334155; margin-bottom:3px;">पूरा नाम *<span class="acc-en-sub" style="color:#64748b;">Full Name</span></label>
+            <input type="text" id="accNameInp" class="form-inp" enterkeyhint="next" placeholder="अपना नाम लिखें / Enter full name" onkeydown="if(event.key==='Enter'){event.preventDefault();const a=document.getElementById('accAddrInp');if(a)a.focus();}">
           </div>
-        </div>
-
-        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:11px; padding:9px 10px; margin-bottom:8px;">
-          <div style="font-size:11.5px; font-weight:800; color:#1e293b; margin-bottom:6px;">✏️ Saved Profile &amp; Delivery Address</div>
-          <div style="margin-bottom:6px;">
-            <label style="display:block; font-size:10.5px; font-weight:700; color:#475569; margin-bottom:2px;">Mobile Number (10 Digits)</label>
-            <input type="tel" id="accPhoneInp" class="form-inp" inputmode="numeric" enterkeyhint="next" maxlength="10" placeholder="10-digit mobile number" onkeydown="if(event.key==='Enter'){event.preventDefault();const n=document.getElementById('accNameInp');if(n)n.focus();}">
+          <div style="margin-bottom:8px;">
+            <label style="display:block; font-size:11.5px; font-weight:800; color:#334155; margin-bottom:3px;">🏠 घर का पता (तोकापाल) *<span class="acc-en-sub" style="color:#64748b;">Home Address (Tokapal)</span></label>
+            <textarea id="accAddrInp" class="form-inp" rows="2" placeholder="मकान / पारा / पहचान, तोकापाल (House / Para / Landmark)"></textarea>
           </div>
-          <div style="margin-bottom:6px;">
-            <label style="display:block; font-size:10.5px; font-weight:700; color:#475569; margin-bottom:2px;">Full Name</label>
-            <input type="text" id="accNameInp" class="form-inp" enterkeyhint="next" placeholder="Enter your full name" onkeydown="if(event.key==='Enter'){event.preventDefault();const a=document.getElementById('accAddrInp');if(a)a.focus();}">
-          </div>
-          <div style="margin-bottom:7px;">
-            <label style="display:block; font-size:10.5px; font-weight:700; color:#475569; margin-bottom:2px;">Tokapal Delivery Address</label>
-            <textarea id="accAddrInp" class="form-inp" rows="2" placeholder="House / Para / Near Landmark, Tokapal"></textarea>
+          <div style="margin-bottom:10px;">
+            <label style="display:block; font-size:11.5px; font-weight:800; color:#334155; margin-bottom:3px;">🏪 दुकान / ऑफिस का पता (वैकल्पिक)<span class="acc-en-sub" style="color:#64748b;">Shop / Office Address (Optional)</span></label>
+            <textarea id="accOfficeAddrInp" class="form-inp" rows="2" placeholder="दुकान या ऑफिस का पता (Optional)"></textarea>
           </div>
           <button type="button" onclick="saveAccountProfileFromModal()"
-            style="width:100%; border:none; border-radius:9px; padding:8px 10px; font-size:12.5px; font-weight:800; color:#fff; background:linear-gradient(135deg,#059669,#047857); cursor:pointer;">
-            💾 Save My Account Details
+            style="width:100%; min-height:46px; border:none; border-radius:10px; padding:8px 12px; font-size:13.5px; font-weight:900; color:#fff; background:linear-gradient(135deg,#059669,#047857); cursor:pointer; box-shadow:0 2px 6px rgba(5,150,105,0.28); line-height:1.18;">
+            💾 विवरण सेव करें<span class="acc-en-sub" style="color:#d1fae5; opacity:0.95;">Save Account Details</span>
           </button>
         </div>
 
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
-          <button type="button" onclick="switchAccountTab('orders')"
-            style="padding:10px 8px; border-radius:10px; border:1px solid #cbd5e1; background:#f8fafc; color:#0f172a; font-size:12px; font-weight:800; cursor:pointer;">
-            📦 View Order History
+        <!-- Live Active Order Banner (Synced with Shop App) -->
+        <div id="accLiveOrderBanner" style="display:none; margin-bottom:9px; padding:10px 11px; border-radius:12px; background:linear-gradient(135deg,#fffbeb,#fef3c7); border:1.5px solid #f59e0b;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+            <div style="font-size:11.5px; font-weight:900; color:#92400e; line-height:1.15;">⚡ चालू ऑर्डर (लाइव)<span class="acc-en-sub" style="color:#b45309;">Active Order (Live Status)</span></div>
+            <button type="button" id="accLiveRefreshBtn" onclick="refreshAccountLiveStatus()"
+              style="background:#fff; border:1px solid #f59e0b; color:#b45309; border-radius:8px; padding:4px 8px; font-size:11px; font-weight:800; cursor:pointer; line-height:1.1;">
+              🔄 रिफ्रेश<span class="acc-en-sub">Refresh</span>
+            </button>
+          </div>
+          <div id="accLiveOrderText" style="font-size:12.5px; font-weight:800; color:#1e293b; margin-top:6px; line-height:1.35;"></div>
+          <div id="accLiveOrderActions" style="display:flex; gap:6px; margin-top:8px;"></div>
+        </div>
+
+        <!-- 3 Stat Tiles -->
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin-bottom:9px;">
+          <div onclick="switchAccountTab('orders')" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:11px; padding:8px 5px; text-align:center; cursor:pointer;">
+            <div style="font-size:11px; font-weight:800; color:#475569; line-height:1.15;">कुल ऑर्डर<span class="acc-en-sub">Total Orders</span></div>
+            <div id="accStatTotal" style="font-size:17px; font-weight:900; color:#0f172a; margin-top:3px;">0</div>
+          </div>
+          <div onclick="setCustomerOrdersFilter('ACTIVE'); switchAccountTab('orders');" style="background:#fffbeb; border:1px solid #fde68a; border-radius:11px; padding:8px 5px; text-align:center; cursor:pointer;">
+            <div style="font-size:11px; font-weight:800; color:#b45309; line-height:1.15;">चालू ऑर्डर<span class="acc-en-sub">Active</span></div>
+            <div id="accStatActive" style="font-size:17px; font-weight:900; color:#b45309; margin-top:3px;">0</div>
+          </div>
+          <div style="background:#ecfdf5; border:1px solid #a7f3d0; border-radius:11px; padding:8px 5px; text-align:center;">
+            <div style="font-size:11px; font-weight:800; color:#047857; line-height:1.15;">कुल खरीदारी<span class="acc-en-sub">Total Spent</span></div>
+            <div id="accStatSpent" style="font-size:17px; font-weight:900; color:#047857; margin-top:3px;">₹0</div>
+          </div>
+        </div>
+
+        <!-- Quick Actions (Bilingual 48px Touch Targets) -->
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:9px;">
+          <button type="button" class="acc-act-btn" onclick="closeMyOrdersModal(); openNotificationsModal();"
+            style="border:1.5px solid #cbd5e1; background:#f8fafc; color:#0f172a;">
+            <span>🔔 नोटिफिकेशन <span id="accNotifBadge" style="display:none; background:#dc2626; color:#fff; border-radius:999px; padding:1px 6px; font-size:10px;">0</span></span>
+            <span class="acc-en-sub">Notifications</span>
           </button>
-          <button type="button" onclick="closeMyOrdersModal(); openNotificationsModal();"
-            style="padding:10px 8px; border-radius:10px; border:1px solid #cbd5e1; background:#f8fafc; color:#0f172a; font-size:12px; font-weight:800; cursor:pointer;">
-            🔔 Order Notifications
+          <button type="button" class="acc-act-btn" onclick="shareDoorstepApp()"
+            style="border:1.5px solid #93c5fd; background:#eff6ff; color:#1d4ed8;">
+            <span>📲 ऐप शेयर करें</span>
+            <span class="acc-en-sub">Share App</span>
           </button>
-          <a href="tel:7000017193"
-            style="padding:10px 8px; border-radius:10px; border:1px solid #bbf7d0; background:#f0fdf4; color:#166534; font-size:12px; font-weight:800; text-align:center; text-decoration:none;">
-            📞 Call Shop
+          <a href="tel:7000017193" class="acc-act-btn"
+            style="border:1.5px solid #86efac; background:#f0fdf4; color:#166534;">
+            <span>📞 दुकान पर कॉल</span>
+            <span class="acc-en-sub">Call Shop</span>
           </a>
-          <a href="https://wa.me/919644019346?text=Hello%20Manish%20Photocopy%2C%20I%20need%20help%20with%20my%20order." target="_blank" rel="noopener"
-            style="padding:10px 8px; border-radius:10px; border:1px solid #bbf7d0; background:#f0fdf4; color:#166534; font-size:12px; font-weight:800; text-align:center; text-decoration:none;">
-            💬 WhatsApp Help
+          <a href="https://wa.me/919644019346?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Manish%20Photocopy%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%85%E0%A4%AA%E0%A4%A8%E0%A5%87%20%E0%A4%91%E0%A4%B0%E0%A5%8D%E0%A4%A1%E0%A4%B0%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%AE%E0%A4%A6%E0%A4%A6%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener" class="acc-act-btn"
+            style="border:1.5px solid #86efac; background:#f0fdf4; color:#166534;">
+            <span>💬 WhatsApp मदद</span>
+            <span class="acc-en-sub">WhatsApp Help</span>
           </a>
         </div>
+
+        <!-- Shop Timing & Free Delivery Info Strip -->
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:11px; padding:9px 10px; margin-bottom:8px; font-size:11.5px; color:#334155; line-height:1.45;">
+          <div style="font-weight:900; color:#0f172a; margin-bottom:2px;">🏪 Manish Photocopy &amp; Stationery, Main Road, Tokapal</div>
+          <div>⏰ समय: सुबह 9:00 – रात 8:30 &nbsp;•&nbsp; 🚚 ₹100+ पर <b>फ्री डिलीवरी</b> (सिर्फ़ तोकापाल)</div>
+          <div class="acc-en-sub" style="color:#64748b; margin-top:2px;">Timings: 9:00 AM – 8:30 PM • Free Delivery on ₹100+ (Tokapal Only)</div>
+        </div>
+
+        <!-- Switch Number / Clear Profile -->
         <div style="text-align:center; margin-top:4px;">
           <button type="button" onclick="clearSavedCustomerAccount()"
-            style="background:none; border:none; color:#94a3b8; font-size:11.5px; font-weight:700; cursor:pointer; text-decoration:underline;">
-            🗑️ Clear Saved Account Details
+            style="background:none; border:none; color:#64748b; font-size:12px; font-weight:700; cursor:pointer; padding:6px 10px; line-height:1.2;">
+            <span style="text-decoration:underline;">🔄 नंबर बदलें / सेव प्रोफ़ाइल साफ़ करें</span>
+            <span class="acc-en-sub">Switch Number / Clear Saved Profile</span>
           </button>
         </div>
       </div>
@@ -2094,14 +2278,33 @@
         const allSaved = getSavedOrders();
         let changed = false;
         allSaved.forEach(o => {
-          if (o && o.id && data.statuses[o.id] && o.status !== data.statuses[o.id]) {
+          if (!o || !o.id) return;
+          if (data.statuses[o.id] && o.status !== data.statuses[o.id]) {
             o.status = data.statuses[o.id];
             changed = true;
+          }
+          if (data.quotes && data.quotes[o.id]) {
+            const q = data.quotes[o.id];
+            if (Number(o.totalAmount || 0) !== Number(q.totalAmount || 0) || Number(o.quotedItemPrice || 0) !== Number(q.itemPrice || 0) || String(o.quoteNote || '') !== String(q.quoteNote || '')) {
+              o.quotedItemPrice = Number(q.itemPrice || 0);
+              o.quotedDeliveryFee = Number(q.deliveryFee || 0);
+              o.subtotal = Number(q.itemPrice || 0);
+              o.deliveryFee = Number(q.deliveryFee || 0);
+              o.totalAmount = Number(q.totalAmount || 0);
+              o.quoteNote = String(q.quoteNote || '');
+              if (q.utr) o.utr = String(q.utr);
+              if (Array.isArray(o.items) && o.items.length > 0) {
+                o.items[0].price = Number(q.itemPrice || 0);
+                o.items[0].total = Number(q.itemPrice || 0);
+              }
+              changed = true;
+            }
           }
         });
         if (changed) {
           localStorage.setItem('mp_cust_orders_v1', JSON.stringify(allSaved.slice(0, 30)));
           renderMyOrdersList(phone);
+          if (typeof renderMyAccountSummary === 'function') renderMyAccountSummary();
         }
       }
     } catch (e) {}
@@ -2171,6 +2374,12 @@
     else box.classList.toggle('open');
   }
 
+  function fmtMoney(v) {
+    const n = Number(v);
+    if (!isFinite(n)) return '0';
+    return String(Math.round(n * 100) / 100);
+  }
+
   function getCartStats() {
     let totalQty = 0, subtotal = 0, totalSavings = 0;
     Object.keys(cart).forEach(id => {
@@ -2179,13 +2388,17 @@
         const p = PRODUCTS.find(x => x.id === id);
         if (p) {
           totalQty += q;
-          subtotal += q * p.price;
-          if (Number(p.mrp || 0) > p.price) totalSavings += q * (Number(p.mrp) - p.price);
+          subtotal += q * Number(p.price || 0);
+          if (Number(p.mrp || 0) > Number(p.price || 0)) {
+            totalSavings += q * (Number(p.mrp) - Number(p.price || 0));
+          }
         }
       }
     });
+    subtotal = Math.round(subtotal * 100) / 100;
+    totalSavings = Math.round(totalSavings * 100) / 100;
     const deliveryFee = (subtotal > 0 && subtotal < FREE_DELIVERY_MIN) ? SMALL_ORDER_DELIVERY_FEE : 0;
-    const totalAmt = subtotal + deliveryFee;
+    const totalAmt = Math.round((subtotal + deliveryFee) * 100) / 100;
     return { totalQty, subtotal, deliveryFee, totalAmt, totalSavings };
   }
 
@@ -2311,7 +2524,7 @@
       const isLow = hasStock && p.stock > 0 && p.stock <= 5;
       const hasDiscount = mrp > p.price && p.price > 0;
       const offPct = hasDiscount ? Math.round(((mrp - p.price) / mrp) * 100) : 0;
-      const saveAmt = hasDiscount ? (mrp - p.price) : 0;
+      const saveAmt = hasDiscount ? Math.round((mrp - p.price) * 100) / 100 : 0;
       return `
         <div class="p-card ${qty > 0 ? 'in-cart' : ''} ${isOos ? 'is-oos' : ''}">
           <div>
@@ -2348,10 +2561,10 @@
           <div class="p-bottom">
             <div class="p-price-wrap">
               <div class="p-price-line">
-                <span class="p-price">₹${p.price}</span>
-                ${hasDiscount ? `<span class="p-mrp">₹${mrp}</span>` : ''}
+                <span class="p-price">₹${fmtMoney(p.price)}</span>
+                ${hasDiscount ? `<span class="p-mrp">₹${fmtMoney(mrp)}</span>` : ''}
               </div>
-              ${hasDiscount ? `<div class="p-save-txt">₹${saveAmt} बचत</div>` : ''}
+              ${hasDiscount ? `<div class="p-save-txt">₹${fmtMoney(saveAmt)} बचत</div>` : ''}
             </div>
             ${isOos
               ? `<button type="button" class="oos-btn-disabled" disabled>स्टॉक ख़त्म</button>`
@@ -2595,8 +2808,12 @@
             : (st === 'SHIPPED'
                 ? '<span style="color:#0369a1;font-weight:800;">📦 Shipped / Out for Delivery</span>'
                 : (st === 'CONFIRMED'
-                    ? '<span style="color:#1d4ed8;font-weight:800;">✅ Confirmed by Shop</span>'
-                    : '<span style="color:#b45309;font-weight:800;">⏳ Order Placed / Processing</span>')));
+                    ? '<span style="color:#1d4ed8;font-weight:800;">✅ Order Confirmed</span>'
+                    : (st === 'PRICE_QUOTED'
+                        ? '<span style="color:#7c3aed;font-weight:800;">💰 रेट तय हुआ — पेमेंट बाकी</span>'
+                        : (st === 'UTR_SUBMITTED'
+                            ? '<span style="color:#0f766e;font-weight:800;">⏳ पेमेंट भेजा — पुष्टि बाकी</span>'
+                            : '<span style="color:#b45309;font-weight:800;">⏳ Order Pending</span>')))));
       const delFee = Number(o.deliveryFee || 0);
       const codFee = Number(o.codFee || 0);
       const itemsSum = Array.isArray(o.items)
@@ -2652,9 +2869,15 @@
           <div class="receipt-row" style="border-top:1px dashed #cbd5e1; padding-top:4px; margin-top:3px;"><strong>Total Amount</strong><strong style="color:#15803d;font-size:13.5px;">₹${fmtMoney(totAmt)}</strong></div>
           <div class="receipt-row"><span>Payment (UTR/Ref)</span><strong>${escapeHTML(o.utr || 'UPI Verified')}</strong></div>
           <div style="font-size:11.5px; color:#475569; margin-top:4px;">📍 ${escapeHTML(o.address || '')}</div>
+          ${st === 'PRICE_QUOTED' ? `<div style="margin-top:7px; padding:8px 10px; background:#f5f3ff; border:1.5px solid #c4b5fd; border-radius:10px; font-size:11.5px; color:#4c1d95;">
+            <div style="font-weight:800; margin-bottom:3px;">💰 दुकान से रेट तय हो गया है:</div>
+            <div>सामान: <strong>₹${fmtMoney(o.quotedItemPrice != null ? o.quotedItemPrice : subAmt)}</strong> + डिलीवरी: <strong>₹${fmtMoney(o.quotedDeliveryFee != null ? o.quotedDeliveryFee : delFee)}</strong> = <strong style="color:#15803d; font-size:13px;">कुल ₹${fmtMoney(totAmt)}</strong></div>
+            ${o.quoteNote ? `<div style="margin-top:2px; font-size:11px; color:#5b21b6;">📝 ${escapeHTML(o.quoteNote)}</div>` : ''}
+          </div>` : ''}
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+            ${st === 'PRICE_QUOTED' && totAmt > 0 ? `<button type="button" onclick="openCustomPayModal('${escapeHTML(o.id)}')" style="flex:1 1 100%; padding:9px 12px; border:none; border-radius:10px; background:linear-gradient(135deg,#059669,#10b981); color:#fff; font-weight:800; font-size:12.5px; cursor:pointer; box-shadow:0 2px 6px rgba(5,150,105,0.3);">💳 ₹${fmtMoney(totAmt)} Online UPI पेमेंट करें</button>` : ''}
             ${st === 'COMPLETED' ? `<button type="button" class="cust-bill-btn" onclick="openCustomerBillModal('${escapeHTML(o.id)}')">📄 Bill / PDF</button>` : ''}
-            ${Array.isArray(o.items) && o.items.length ? `<button type="button" class="reorder-btn" style="flex:1; margin-top:0;" onclick="reorderPastItems('${escapeHTML(o.id)}')">🔄 Reorder</button>` : ''}
+            ${(!o.isCustomRequest && !String(o.id || '').startsWith('CUS-') && Array.isArray(o.items) && o.items.length) ? `<button type="button" class="reorder-btn" style="flex:1; margin-top:0;" onclick="reorderPastItems('${escapeHTML(o.id)}')">🔄 Reorder</button>` : ''}
             ${canCancel ? `<button type="button" onclick="cancelCustomerOrder('${escapeHTML(o.id)}')" style="flex:1; padding:8px 10px; border:1px solid #fecdd3; border-radius:10px; background:#fff1f2; color:#be123c; font-weight:800; font-size:12px; cursor:pointer;">❌ Cancel Order</button>` : ''}
           </div>
           ${st === 'SHIPPED' ? `<div style="font-size:11px; color:#0369a1; margin-top:6px; font-weight:600;">📦 Order shipped — cancellation is locked now.</div>` : ''}
@@ -2966,6 +3189,7 @@
     if (!draft) return;
     draft.paymentMode = 'POD';
     draft.utr = 'PAY ON DELIVERY';
+    draft.status = 'PENDING';
     const codFeeApplied = Number(draft.subtotal || 0) >= FREE_COD_MIN ? 0 : COD_EXTRA_FEE;
     draft.codFee = codFeeApplied;
     draft.totalAmount = Number(draft.totalAmount || 0) + codFeeApplied;
@@ -3002,7 +3226,9 @@
       const order = pendingPaymentOrder || validateAndBuildOrderDraft();
       if (!order) return;
       order.utr = txnRef || ('UPI-' + (orderId || order.id));
-      finalizeConfirmedOrder(order, true);
+      order.status = 'PENDING';
+      order.autoConfirmedByUtr = false;
+      finalizeConfirmedOrder(order, false);
     } else if (st === 'NO_APP') {
       setUpiStatus('err', '⚠️ इस फ़ोन में कोई UPI ऐप नहीं मिला। कृपया नीचे QR कोड किसी दूसरे फ़ोन से स्कैन करके UTR नंबर डालें।');
       toggleQrFallback(true);
@@ -3024,10 +3250,10 @@
     }
     draft.paymentMode = 'UPI';
     draft.utr = utrDigits;
-    draft.status = 'CONFIRMED';
-    draft.autoConfirmedByUtr = true;
+    draft.status = 'PENDING';
+    draft.autoConfirmedByUtr = false;
     draft.utrVerified = false;
-    requestOrderConfirmationPopup(draft, true);
+    requestOrderConfirmationPopup(draft, false);
   }
 
   function finalizeConfirmedOrder(order, isAutoConfirmed) {
@@ -3054,28 +3280,47 @@
 
     const isPod = order.paymentMode === 'POD' || String(order.utr || '').toUpperCase() === 'PAY ON DELIVERY';
 
-    // 3. Push instant In-App Confirmation Notification (shows on 🔔 next to Orders)
+    const isOrderPending = String(order.status || 'PENDING').toUpperCase() !== 'CONFIRMED';
+
+    // 3. Push instant In-App Notification (Both COD & Prepaid UPI stay Pending until seller confirms)
     addInAppNotification({
       key: `PLACED_${order.id}`,
       orderId: order.id,
-      title: '✅ Order Confirmed!',
-      message: isPod
-        ? `Your Pay on Delivery order #${order.id} (₹${order.totalAmount}, ${order.totalQty} items) has been received by MANISH PHOTOCOPY & STATIONERY (Tokapal). Pay Cash or QR at delivery.`
-        : `Your prepaid order #${order.id} (₹${order.totalAmount}, ${order.totalQty} items) has been received by MANISH PHOTOCOPY & STATIONERY (Tokapal). We will notify you here as soon as the shop confirms & dispatches it.`
+      title: isOrderPending ? '⏳ Order Pending!' : '✅ Order Confirmed!',
+      message: isOrderPending
+        ? (isPod
+            ? `Your Pay on Delivery order #${order.id} (₹${order.totalAmount}, ${order.totalQty} items) is currently PENDING. Once MANISH PHOTOCOPY & STATIONERY (Tokapal) confirms it, your status will update to Order Confirmed.`
+            : `Your Prepaid UPI order #${order.id} (₹${order.totalAmount}, ${order.totalQty} items, UTR: ${order.utr}) is currently PENDING. Once MANISH PHOTOCOPY & STATIONERY (Tokapal) verifies & confirms it, your status will update to Order Confirmed.`)
+        : `Your order #${order.id} (₹${order.totalAmount}, ${order.totalQty} items) is confirmed by MANISH PHOTOCOPY & STATIONERY (Tokapal).`
     });
 
-    // 4. Play confirmation chime + show customer notification banner + confirmation modal
+    // 4. Play chime + show toast + update modal (Pending until seller confirms)
     playConfirmChime();
-    showToast(`🎉 Order ${order.id} Confirmed! (₹${order.totalAmount})`);
+    showToast(isOrderPending
+      ? `⏳ Order ${order.id} Pending (₹${order.totalAmount}) — दुकान से कन्फर्म होना बाकी`
+      : `🎉 Order ${order.id} Confirmed! (₹${order.totalAmount})`);
 
-    document.getElementById('confirmSubMsg').textContent = isPod
-      ? 'Your Pay on Delivery order is confirmed! Live notification sent to Manish Photocopy & Stationery (Tokapal). Pay Cash or scan QR when your order arrives.'
-      : (isAutoConfirmed
-          ? 'UPI payment successful! Your order is confirmed and a live notification has been sent to Manish Photocopy & Stationery.'
-          : 'Your prepaid UPI order is confirmed and a live notification has been sent to Manish Photocopy & Stationery.');
+    const hdrEl = document.getElementById('confirmModalHdr');
+    const hdrTitleEl = document.getElementById('confirmModalHdrTitle');
+    const iconEl = document.getElementById('confirmModalIcon');
+    const titleEl = document.getElementById('confirmModalTitle');
+    if (hdrEl) hdrEl.style.background = isOrderPending ? '#b45309' : '#065f46';
+    if (hdrTitleEl) hdrTitleEl.textContent = isOrderPending ? '⏳ Order Pending' : '🎉 Order Confirmed!';
+    if (iconEl) iconEl.textContent = isOrderPending ? '⏳' : '✅';
+    if (titleEl) {
+      titleEl.textContent = isOrderPending ? 'Order Pending (दुकान से पुष्टि बाकी)' : 'Your Order Has Been Confirmed!';
+      titleEl.style.color = isOrderPending ? '#b45309' : '';
+    }
+
+    document.getElementById('confirmSubMsg').textContent = isOrderPending
+      ? (isPod
+          ? 'आपका COD ऑर्डर दुकान को भेज दिया गया है। अभी स्टेटस Order Pending है — जैसे ही Manish Photocopy & Stationery (Tokapal) की तरफ़ से ऑर्डर कन्फर्म किया जाएगा, यहाँ और 🔔 Notifications में Order Confirmed दिख जाएगा।'
+          : 'आपका Prepaid UPI ऑर्डर दुकान को भेज दिया गया है। अभी स्टेटस Order Pending है — जैसे ही Manish Photocopy & Stationery (Tokapal) की तरफ़ से पेमेंट जांचकर ऑर्डर कन्फर्म किया जाएगा, यहाँ और 🔔 Notifications में Order Confirmed दिख जाएगा।')
+      : 'Your order is confirmed by Manish Photocopy & Stationery (Tokapal).';
 
     document.getElementById('confirmReceiptBox').innerHTML = `
       <div class="receipt-row"><span>Order ID</span><strong>${escapeHTML(order.id)}</strong></div>
+      <div class="receipt-row"><span>Order Status</span><strong style="color:${isOrderPending ? '#b45309' : '#065f46'};">${isOrderPending ? '⏳ Order Pending' : '✅ Order Confirmed'}</strong></div>
       <div class="receipt-row"><span>Customer</span><strong>${escapeHTML(order.customerName)} (${escapeHTML(order.phone)})</strong></div>
       <div class="receipt-row"><span>Address (Tokapal)</span><strong>${escapeHTML(order.address)}</strong></div>
       <div class="receipt-row"><span>Payment Mode</span><strong style="color:${isPod ? '#b45309' : '#065f46'};">${isPod ? '💵 Pay on Delivery (Cash / QR)' : ('💳 PREPAID UPI (' + escapeHTML(order.utr) + ')')}</strong></div>
@@ -3092,7 +3337,7 @@
   function buildOrderReceiptText(order) {
     const isPod = order.paymentMode === 'POD' || String(order.utr || '').toUpperCase() === 'PAY ON DELIVERY';
     const lines = [
-      `*🛒 Confirmed Home Delivery Order (${order.id})*`,
+      `${(String(order.status || 'PENDING').toUpperCase() === 'PENDING') ? '*⏳ Pending Home Delivery Order' : '*🛒 Confirmed Home Delivery Order'} (${order.id})*`,
       '*MANISH PHOTOCOPY & STATIONERY — Tokapal*',
       '--------------------------------',
       `👤 Name: ${order.customerName}`,
@@ -3248,12 +3493,40 @@
         if (!o || !o.id) return;
         const nextStatus = String(data.statuses[o.id] || '').toUpperCase();
         const prevStatus = String(o.status || '').toUpperCase();
-        if (!nextStatus || nextStatus === prevStatus) return;
+        const q = (data.quotes && data.quotes[o.id]) ? data.quotes[o.id] : null;
+        let quoteUpdated = false;
+        if (q && (Number(o.totalAmount || 0) !== Number(q.totalAmount || 0) || Number(o.quotedItemPrice || 0) !== Number(q.itemPrice || 0) || String(o.quoteNote || '') !== String(q.quoteNote || ''))) {
+          o.quotedItemPrice = Number(q.itemPrice || 0);
+          o.quotedDeliveryFee = Number(q.deliveryFee || 0);
+          o.subtotal = Number(q.itemPrice || 0);
+          o.deliveryFee = Number(q.deliveryFee || 0);
+          o.totalAmount = Number(q.totalAmount || 0);
+          o.quoteNote = String(q.quoteNote || '');
+          if (q.utr) o.utr = String(q.utr);
+          if (Array.isArray(o.items) && o.items.length > 0) {
+            o.items[0].price = Number(q.itemPrice || 0);
+            o.items[0].total = Number(q.itemPrice || 0);
+          }
+          quoteUpdated = true;
+          statusChanged = true;
+        }
+        if ((!nextStatus || nextStatus === prevStatus) && !quoteUpdated) return;
 
-        o.status = nextStatus;
+        if (nextStatus) o.status = nextStatus;
         statusChanged = true;
 
-        if (nextStatus === 'CONFIRMED') {
+        if (nextStatus === 'PRICE_QUOTED') {
+          const qTot = Number(o.totalAmount || 0);
+          const qIp = Number(o.quotedItemPrice || o.subtotal || 0);
+          const qDf = Number(o.quotedDeliveryFee != null ? o.quotedDeliveryFee : (o.deliveryFee || 0));
+          const added = addInAppNotification({
+            key: `QUOTED_${o.id}_${qTot}`,
+            orderId: o.id,
+            title: '💰 Custom ऑर्डर का रेट आ गया!',
+            message: `ऑर्डर #${o.id}: सामान ₹${qIp} + डिलीवरी ₹${qDf} = कुल ₹${qTot}${o.quoteNote ? (' (' + o.quoteNote + ')') : ''}। My Orders में जाकर Online UPI से पेमेंट करें।`
+          });
+          if (added) newAlertTitle = `💰 ऑर्डर ${o.id} का रेट ₹${qTot} आ गया! My Orders में पेमेंट करें।`;
+        } else if (nextStatus === 'CONFIRMED') {
           const added = addInAppNotification({
             key: `CONFIRMED_${o.id}`,
             orderId: o.id,
@@ -3506,6 +3779,7 @@
         if (ci.price > 0 && match.price !== Number(ci.price)) { match.price = Number(ci.price); changed = true; }
         if (ci.mrp !== undefined && Number(match.mrp || 0) !== Number(ci.mrp || 0)) { match.mrp = Number(ci.mrp || 0); changed = true; }
         if (ci.updatedAt && match.updatedAt !== ci.updatedAt) { match.updatedAt = ci.updatedAt; changed = true; }
+        if (ci.category && String(ci.category).trim() && match.category !== String(ci.category).trim()) { match.category = String(ci.category).trim(); changed = true; }
         const rawQty = (ci.quantity !== undefined && ci.quantity !== '') ? Number(ci.quantity)
           : ((ci.stock !== undefined && ci.stock !== '') ? Number(ci.stock)
           : (ci.inStock === false ? 0 : undefined));
@@ -3735,9 +4009,8 @@
       status: 'PENDING',
       isCustomRequest: true,
       items: [
-        { id: 'custom_item', name: '📝 Custom: ' + itemsText, qty: 1, price: 0, mrp: 0 },
-        { id: 'custom_extra_fee', name: '🚚 Custom Extra Charge', qty: 1, price: extraFee, mrp: extraFee }
-      ].concat(codFee > 0 ? [{ id: 'cod_extra_fee', name: 'COD Extra Charge', qty: 1, price: codFee, mrp: codFee }] : [])
+        { id: 'custom_item', name: '📝 Custom: ' + itemsText, qty: 1, price: 0, mrp: 0 }
+      ]
     };
 
     const btn = document.getElementById('custReqSubmitBtn');
@@ -3756,8 +4029,8 @@
         addInAppNotification({
           key: 'PLACED_' + orderId,
           orderId: orderId,
-          title: '📝 Custom Request भेजी गई!',
-          message: '#' + orderId + ' — "' + itemsText + '" (एक्स्ट्रा चार्ज: ₹' + extraFee + '). दुकान से जल्द कन्फ़र्मेशन मिलेगा।'
+          title: '⏳ Custom Request भेजी गई (रेट बाकी)',
+          message: '#' + orderId + ' — "' + itemsText + '"। दुकान से रेट तय होते ही आपको यहीं नोटिफ़िकेशन मिलेगा।'
         });
       }
       closeCustomOrderModal();
@@ -3773,11 +4046,11 @@
         'पता: ' + addr,
         '(सामान की असली कीमत कॉल/बिल पर कन्फ़र्म होगी)'
       ].join('\n');
-      if (confirm('✅ रिक्वेस्ट #' + orderId + ' BillDesk पर भेज दी गई है!\nक्या आप इसे WhatsApp पर भी भेजना चाहते हैं?')) {
+      if (confirm('✅ रिक्वेस्ट #' + orderId + ' दुकान पर भेज दी गई है!\nक्या आप इसे WhatsApp पर भी भेजना चाहते हैं?')) {
         window.open('https://wa.me/919644019346?text=' + encodeURIComponent(waMsg), '_blank');
       }
     } finally {
-      if (btn) { btn.disabled = false; btn.textContent = '📤 BillDesk पर रिक्वेस्ट भेजें'; }
+      if (btn) { btn.disabled = false; btn.textContent = '📤 ऑर्डर रिक्वेस्ट भेजें'; }
     }
   }
 
@@ -3794,24 +4067,16 @@
         🚫 <strong>Notice:</strong> शराब, तम्बाकू/गुटखा, नशीले पदार्थ, हथियार, पटाखे या किसी भी <strong>गैर-कानूनी (Illegal) वस्तु</strong> की मांग न करें — ऐसी रिक्वेस्ट तुरंत रद्द होगी।
       </div>
       <div style="background:#eef2ff; border:1px solid #c7d2fe; border-radius:8px; padding:4px 8px; font-size:9.5px; color:#3730a3; margin-bottom:6px; line-height:1.25;">
-        जो सामान लिस्ट में नहीं है, यहाँ लिखें। असली कीमत कॉल / बिल पर कन्फ़र्म होगी।
+        जो सामान लिस्ट में नहीं है, यहाँ लिखें। दुकान से रेट तय होते ही आपको ऐप में नोटिफ़िकेशन मिलेगा।
       </div>
 
       <label style="display:block; font-weight:800; color:#1e293b; font-size:10.5px; margin-bottom:2px;">सामान व मात्रा *</label>
       <textarea id="custReqItems" rows="2" placeholder="जैसे: 2 दर्जन केला, 1 पैकेट धनिया, खास कॉपी..."
         style="width:100%; padding:5px 8px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:11.5px; font-family:inherit; margin-bottom:6px; resize:none;"></textarea>
 
-      <label style="display:block; font-weight:800; color:#1e293b; font-size:10.5px; margin-bottom:3px;">एक्स्ट्रा डिलीवरी / सर्विस चार्ज</label>
-      <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap; margin-bottom:5px;">
-        <button type="button" onclick="setCustomExtraFee(10)" class="cust-fee-chip" data-fee="10" style="padding:3px 8px; border-radius:999px; border:1.5px solid #cbd5e1; background:#fff; font-size:10.5px; font-weight:800; cursor:pointer;">₹10</button>
-        <button type="button" onclick="setCustomExtraFee(20)" class="cust-fee-chip" data-fee="20" style="padding:3px 8px; border-radius:999px; border:1.5px solid #4f46e5; background:#eef2ff; color:#3730a3; font-size:10.5px; font-weight:800; cursor:pointer;">₹20</button>
-        <button type="button" onclick="setCustomExtraFee(30)" class="cust-fee-chip" data-fee="30" style="padding:3px 8px; border-radius:999px; border:1.5px solid #cbd5e1; background:#fff; font-size:10.5px; font-weight:800; cursor:pointer;">₹30</button>
-        <button type="button" onclick="setCustomExtraFee(50)" class="cust-fee-chip" data-fee="50" style="padding:3px 8px; border-radius:999px; border:1.5px solid #cbd5e1; background:#fff; font-size:10.5px; font-weight:800; cursor:pointer;">₹50</button>
-        <button type="button" onclick="activateCustomFeeTab()" class="cust-fee-chip" data-fee="custom" style="padding:3px 9px; border-radius:999px; border:1.5px solid #d97706; background:#fffbeb; color:#92400e; font-size:10.5px; font-weight:800; cursor:pointer;">Custom</button>
-        <input type="number" id="custReqExtraFee" inputmode="numeric" pattern="[0-9]*" min="0" value="20" placeholder="₹ Rate"
-          oninput="markCustomFeeInputActive()"
-          onkeydown="if(event.key==='Enter'){this.blur();}"
-          style="display:none; width:76px; padding:4px 6px; border:1.5px solid #d97706; border-radius:8px; font-size:12px; font-weight:800; text-align:center; background:#fffbeb; color:#92400e;">
+      <input type="hidden" id="custReqExtraFee" value="0">
+      <div style="background:#f5f3ff; border:1px solid #ddd6fe; border-radius:8px; padding:6px 8px; font-size:10px; color:#4c1d95; margin-bottom:6px; line-height:1.35;">
+        💰 <strong>रेट व पेमेंट प्रक्रिया:</strong> रिक्वेस्ट भेजने के बाद दुकान से सामान की कीमत + डिलीवरी चार्ज तय करके आपको यहीं <strong>🔔 नोटिफ़िकेशन</strong> मिलेगा। उसके बाद आप <strong>My Orders</strong> से सीधे <strong>Online UPI</strong> पेमेंट कर सकेंगे।
       </div>
 
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:5px;">
@@ -3829,12 +4094,12 @@
       <input type="text" id="custReqAddr" placeholder="मोहल्ला / लैंडमार्क (सिर्फ़ तोकापाल)" style="width:100%; padding:5px 7px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:11px; margin-bottom:6px;">
 
       <div style="background:#ecfdf5; border:1.5px solid #86efac; border-radius:8px; padding:5px 8px; font-size:10px; font-weight:800; color:#065f46; margin-bottom:7px; text-align:center;">
-        ⚡ केवल प्रीपेड (Online UPI) — COD उपलब्ध नहीं है
+        ⚡ केवल प्रीपेड (Online UPI) — रेट तय होने के बाद यहीं से पेमेंट करें
       </div>
 
       <button type="button" id="custReqSubmitBtn" onclick="submitCustomOrderRequest()"
         style="width:100%; padding:8px 10px; border:none; border-radius:9px; background:#4f46e5; color:#fff; font-size:12px; font-weight:800; cursor:pointer;">
-        📤 BillDesk पर रिक्वेस्ट भेजें
+        📤 ऑर्डर रिक्वेस्ट भेजें
       </button>
     </div>
   </div>
@@ -4197,5 +4462,790 @@
     finalizeConfirmedOrder(d, auto);
   }
 </script>
+
+<!-- Custom Order Prepaid UPI Payment Modal -->
+<div id="customPayModal" class="modal-bg" style="z-index:80;" onclick="if(event.target===this){closeCustomPayModal();}">
+  <div class="modal-card" style="max-width:390px; border-radius:16px; overflow:hidden;">
+    <div class="modal-hdr" style="background:linear-gradient(135deg,#065f46,#059669); color:#fff; padding:9px 12px;">
+      <h3 style="color:#fff; font-size:13.5px; margin:0;">💳 Custom ऑर्डर UPI पेमेंट</h3>
+      <button type="button" class="close-btn" onclick="closeCustomPayModal()" style="background:rgba(255,255,255,0.2); color:#fff; border-color:rgba(255,255,255,0.35); padding:3px 8px; font-size:11px;">✕</button>
+    </div>
+    <div class="modal-body" style="padding:11px 12px; font-size:12px;">
+      <div id="cpaySummaryBox" style="background:#f5f3ff; border:1px solid #ddd6fe; border-radius:10px; padding:8px 10px; margin-bottom:9px; line-height:1.45; color:#1e1b4b;"></div>
+
+      <button type="button" id="cpayUpiAppBtn" onclick="launchCustomOrderUpiApp()" style="width:100%; padding:10px; border:none; border-radius:11px; background:linear-gradient(135deg,#4f46e5,#6366f1); color:#fff; font-weight:800; font-size:13px; cursor:pointer; margin-bottom:8px;">
+        ⚡ UPI ऐप (PhonePe / GPay / Paytm) से पेमेंट करें
+      </button>
+
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; background:#fffbeb; border:1px dashed #f59e0b; border-radius:9px; padding:6px 9px; margin-bottom:9px; font-size:11px; color:#78350f;">
+        <span>UPI ID: <strong id="cpayUpiIdTxt">7000017193@okbizaxis</strong></span>
+        <button type="button" onclick="copyCustomPayUpiId()" style="padding:3px 8px; border:1px solid #d97706; border-radius:7px; background:#fff; color:#92400e; font-weight:800; font-size:10.5px; cursor:pointer;">📋 Copy</button>
+      </div>
+
+      <label style="display:block; font-weight:800; color:#0f172a; font-size:11.5px; margin-bottom:4px;">पेमेंट के बाद 12-अंक का UTR / Ref नंबर डालें *</label>
+      <input type="tel" id="cpayUtrInput" inputmode="numeric" maxlength="12" placeholder="जैसे: 436218904512"
+        oninput="this.value=this.value.replace(/\D/g,'').slice(0,12)"
+        style="width:100%; padding:9px 10px; border:1.5px solid #cbd5e1; border-radius:10px; font-size:14px; font-weight:800; letter-spacing:1px; margin-bottom:9px;" />
+
+      <button type="button" id="cpaySubmitBtn" onclick="submitCustomOrderUtr()" style="width:100%; padding:10px; border:none; border-radius:11px; background:#059669; color:#fff; font-weight:800; font-size:13px; cursor:pointer;">
+        ✅ पेमेंट हो गया — UTR सबमिट करें
+      </button>
+      <div style="font-size:10.5px; color:#64748b; text-align:center; margin-top:6px;">
+        UTR भेजने के बाद दुकान से पेमेंट जांचकर ऑर्डर Confirm किया जाएगा।
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+let __activeCustomPayOrderId = null;
+
+function openCustomPayModal(orderId) {
+  const list = getSavedOrders();
+  const o = list.find(x => x && String(x.id) === String(orderId));
+  if (!o) return;
+  __activeCustomPayOrderId = String(o.id);
+  const ip = Number(o.quotedItemPrice != null ? o.quotedItemPrice : (o.subtotal || 0));
+  const df = Number(o.quotedDeliveryFee != null ? o.quotedDeliveryFee : (o.deliveryFee || 0));
+  const tot = Number(o.totalAmount || (ip + df));
+  const itemNm = (Array.isArray(o.items) && o.items[0] && o.items[0].name) ? o.items[0].name : (o.note || 'Custom Item');
+  const box = document.getElementById('cpaySummaryBox');
+  if (box) {
+    box.innerHTML = '<div><strong>ऑर्डर ID:</strong> ' + escapeHTML(o.id) + '</div>'
+      + '<div><strong>सामान:</strong> ' + escapeHTML(itemNm) + '</div>'
+      + '<div style="margin-top:4px; padding-top:4px; border-top:1px dashed #c4b5fd;">सामान: <strong>₹' + fmtMoney(ip) + '</strong> + डिलीवरी: <strong>₹' + fmtMoney(df) + '</strong><br>कुल पेमेंट: <strong style="color:#059669; font-size:14px;">₹' + fmtMoney(tot) + '</strong></div>'
+      + (o.quoteNote ? ('<div style="margin-top:3px; font-size:11px; color:#5b21b6;">📝 ' + escapeHTML(o.quoteNote) + '</div>') : '');
+  }
+  const upiTxt = document.getElementById('cpayUpiIdTxt');
+  if (upiTxt && typeof SHOP_UPI_ID === 'string') upiTxt.textContent = SHOP_UPI_ID;
+  const utrInp = document.getElementById('cpayUtrInput');
+  if (utrInp) utrInp.value = '';
+  const m = document.getElementById('customPayModal');
+  if (m) { m.classList.add('open'); syncModalScrollLock(); }
+}
+
+function closeCustomPayModal() {
+  __activeCustomPayOrderId = null;
+  const m = document.getElementById('customPayModal');
+  if (m) { m.classList.remove('open'); syncModalScrollLock(); }
+}
+
+function launchCustomOrderUpiApp() {
+  if (!__activeCustomPayOrderId) return;
+  const o = getSavedOrders().find(x => x && String(x.id) === String(__activeCustomPayOrderId));
+  if (!o) return;
+  const amt = Number(o.totalAmount || 0).toFixed(2);
+  const upiId = (typeof SHOP_UPI_ID === 'string') ? SHOP_UPI_ID : '7000017193@okbizaxis';
+  const upiName = (typeof SHOP_UPI_NAME === 'string') ? SHOP_UPI_NAME : 'Manish Photocopy';
+  const upiUri = 'upi://pay?pa=' + encodeURIComponent(upiId) + '&pn=' + encodeURIComponent(upiName) + '&am=' + encodeURIComponent(amt) + '&cu=INR&tn=' + encodeURIComponent('Order ' + o.id);
+  window.location.href = upiUri;
+}
+
+function copyCustomPayUpiId() {
+  const upiId = (typeof SHOP_UPI_ID === 'string') ? SHOP_UPI_ID : '7000017193@okbizaxis';
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(upiId).then(() => showToast('📋 UPI ID कॉपी हो गई: ' + upiId)).catch(() => alert('UPI ID: ' + upiId));
+  } else {
+    alert('UPI ID: ' + upiId);
+  }
+}
+
+async function submitCustomOrderUtr() {
+  if (!__activeCustomPayOrderId) return;
+  const utrInp = document.getElementById('cpayUtrInput');
+  const utrDigits = String((utrInp && utrInp.value) || '').replace(/\D/g, '');
+  if (utrDigits.length !== 12) {
+    alert('कृपया सही 12 अंकों का UPI UTR / Ref नंबर डालें।');
+    if (utrInp) utrInp.focus();
+    return;
+  }
+  const btn = document.getElementById('cpaySubmitBtn');
+  if (btn) { btn.disabled = true; btn.textContent = 'UTR भेजा जा रहा है...'; }
+
+  try {
+    if (typeof ORDER_SYNC_URL === 'string' && ORDER_SYNC_URL && navigator.onLine) {
+      await fetch(ORDER_SYNC_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'SUBMIT_CUSTOM_UPI_UTR',
+          orderId: __activeCustomPayOrderId,
+          utr: utrDigits
+        })
+      }).catch(() => {});
+    }
+    const allSaved = getSavedOrders();
+    const o = allSaved.find(x => x && String(x.id) === String(__activeCustomPayOrderId));
+    if (o) {
+      o.status = 'UTR_SUBMITTED';
+      o.paymentMode = 'UPI';
+      o.utr = utrDigits;
+      try { localStorage.setItem('mp_cust_orders_v1', JSON.stringify(allSaved.slice(0, 30))); } catch (e) {}
+    }
+    addInAppNotification({
+      key: 'UTR_' + __activeCustomPayOrderId + '_' + utrDigits,
+      orderId: __activeCustomPayOrderId,
+      title: '⏳ पेमेंट (UTR) भेजा गया — पुष्टि बाकी',
+      message: 'ऑर्डर #' + __activeCustomPayOrderId + ' का UTR (' + utrDigits + ') दुकान को भेज दिया गया है। पेमेंट जांचने के बाद ऑर्डर Confirm होगा।'
+    });
+    showToast('⏳ UTR भेज दिया गया! दुकान से कन्फर्म होते ही अपडेट मिलेगा।');
+    closeCustomPayModal();
+    renderMyOrdersList();
+  } catch (err) {
+    alert('❌ UTR भेजने में दिक्कत आई, कृपया दोबारा कोशिश करें।');
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '✅ पेमेंट हो गया — UTR सबमिट करें'; }
+  }
+}
+</script>
+
+
+<script id="accountSectionAndroidV5JS">
+(function() {
+  function getFullProfile() {
+    try {
+      const p = JSON.parse(localStorage.getItem('mp_cust_profile_v1') || 'null') || {};
+      const addrHome = String(p.addrHome || p.addr || '').trim();
+      const addrOffice = String(p.addrOffice || '').trim();
+      let activeType = p.activeAddrType === 'office' && addrOffice ? 'office' : 'home';
+      const activeAddr = activeType === 'office' ? addrOffice : addrHome;
+      return {
+        name: String(p.name || '').trim(),
+        phone: String(p.phone || '').replace(/\D/g, '').slice(-10),
+        addr: activeAddr,
+        addrHome,
+        addrOffice,
+        activeAddrType: activeType
+      };
+    } catch (e) {
+      return { name: '', phone: '', addr: '', addrHome: '', addrOffice: '', activeAddrType: 'home' };
+    }
+  }
+
+  function syncProfileToCheckoutAndCustom(p) {
+    const cName = document.getElementById('custName');
+    const cPhone = document.getElementById('custPhone');
+    const cAddr = document.getElementById('custAddress');
+    if (cName) cName.value = p.name || '';
+    if (cPhone) cPhone.value = p.phone || '';
+    if (cAddr) cAddr.value = p.addr || '';
+    if (p.name && p.addr && typeof showSavedAddressCard === 'function') {
+      showSavedAddressCard(p.name, p.addr);
+    }
+    const hInp = document.getElementById('historyPhoneInp');
+    if (hInp && p.phone) hInp.value = p.phone;
+    // Also sync Custom Item modal inputs if present
+    const cmName = document.getElementById('customCustName');
+    const cmPhone = document.getElementById('customCustPhone');
+    const cmAddr = document.getElementById('customCustAddr');
+    if (cmName && p.name) cmName.value = p.name;
+    if (cmPhone && p.phone) cmPhone.value = p.phone;
+    if (cmAddr && p.addr) cmAddr.value = p.addr;
+  }
+
+  // Backwards-compatible override of saveCustomerProfile
+  window.saveCustomerProfile = function(name, phone, addr, extraOpts) {
+    const existing = getFullProfile();
+    const cleanPhone = String(phone || '').replace(/\D/g, '').slice(-10);
+    const cleanName = String(name || '').trim();
+    const cleanAddr = String(addr || '').trim();
+    let addrHome = existing.addrHome;
+    let addrOffice = existing.addrOffice;
+    let activeAddrType = existing.activeAddrType || 'home';
+
+    if (extraOpts && typeof extraOpts === 'object') {
+      if (typeof extraOpts.addrHome === 'string') addrHome = extraOpts.addrHome.trim();
+      if (typeof extraOpts.addrOffice === 'string') addrOffice = extraOpts.addrOffice.trim();
+      if (extraOpts.activeAddrType === 'office' && addrOffice) activeAddrType = 'office';
+      else if (extraOpts.activeAddrType === 'home') activeAddrType = 'home';
+    } else if (cleanAddr) {
+      if (activeAddrType === 'office' && addrOffice) {
+        addrOffice = cleanAddr;
+      } else {
+        addrHome = cleanAddr;
+        activeAddrType = 'home';
+      }
+    }
+
+    const activeAddr = (activeAddrType === 'office' && addrOffice) ? addrOffice : (addrHome || cleanAddr);
+    const payload = {
+      name: cleanName,
+      phone: cleanPhone,
+      addr: activeAddr,
+      addrHome: addrHome || activeAddr,
+      addrOffice: addrOffice || '',
+      activeAddrType: (activeAddrType === 'office' && addrOffice) ? 'office' : 'home'
+    };
+    try {
+      localStorage.setItem('mp_cust_profile_v1', JSON.stringify(payload));
+      if (cleanPhone.length === 10 && typeof getProfilesByPhone === 'function') {
+        const map = getProfilesByPhone();
+        map[cleanPhone] = payload;
+        localStorage.setItem('mp_cust_profiles_by_phone_v1', JSON.stringify(map));
+      }
+    } catch (e) {}
+    return payload;
+  };
+
+  window.toggleAccountEditForm = function(forceOpen) {
+    const wrap = document.getElementById('accEditFormWrap');
+    const btn = document.getElementById('accEditToggleBtn');
+    const cancelBtn = document.getElementById('accCancelEditBtn');
+    if (!wrap) return;
+    const p = getFullProfile();
+    const hasSaved = Boolean(p.name && p.phone.length === 10);
+    const isOpen = wrap.style.display !== 'none';
+    const nextOpen = (typeof forceOpen === 'boolean') ? forceOpen : !isOpen;
+    wrap.style.display = nextOpen ? 'block' : 'none';
+    if (btn) btn.innerHTML = nextOpen ? '✕ बंद<span class="acc-en-sub">Close</span>' : '✏️ बदलें<span class="acc-en-sub">Edit</span>';
+    if (cancelBtn) cancelBtn.style.display = hasSaved ? 'inline-block' : 'none';
+    if (nextOpen) {
+      const pi = document.getElementById('accPhoneInp');
+      const ni = document.getElementById('accNameInp');
+      const ai = document.getElementById('accAddrInp');
+      const oi = document.getElementById('accOfficeAddrInp');
+      if (pi) pi.value = p.phone;
+      if (ni) ni.value = p.name;
+      if (ai) ai.value = p.addrHome;
+      if (oi) oi.value = p.addrOffice;
+      setTimeout(() => { try { wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {} }, 80);
+    }
+  };
+
+  window.selectSavedAddressType = function(type) {
+    const p = getFullProfile();
+    if (type === 'office' && !p.addrOffice) {
+      toggleAccountEditForm(true);
+      const oi = document.getElementById('accOfficeAddrInp');
+      if (oi) setTimeout(() => oi.focus(), 120);
+      if (typeof showToast === 'function') showToast('🏪 पहले दुकान / ऑफिस का पता लिखकर सेव करें।');
+      return;
+    }
+    const updated = window.saveCustomerProfile(p.name, p.phone, type === 'office' ? p.addrOffice : p.addrHome, {
+      addrHome: p.addrHome,
+      addrOffice: p.addrOffice,
+      activeAddrType: type === 'office' ? 'office' : 'home'
+    });
+    syncProfileToCheckoutAndCustom(updated);
+    window.renderMyAccountSummary();
+    if (typeof showToast === 'function') {
+      showToast(type === 'office' ? '🏪 दुकान / ऑफिस का पता चुन लिया गया!' : '🏠 घर का पता चुन लिया गया!');
+    }
+  };
+
+  window.renderMyAccountSummary = function() {
+    const p = getFullProfile();
+    const hasSaved = Boolean(p.name && p.phone.length === 10);
+
+    const avEl = document.getElementById('accAvatar');
+    if (avEl) {
+      if (p.name) {
+        const parts = p.name.split(/\s+/).filter(Boolean);
+        avEl.textContent = (parts[0][0] + (parts[1] ? parts[1][0] : '')).toUpperCase();
+      } else {
+        avEl.textContent = '👤';
+      }
+    }
+    const dnEl = document.getElementById('accDisplayName');
+    const dpEl = document.getElementById('accDisplayPhone');
+    const daEl = document.getElementById('accDisplayAddr');
+    if (dnEl) dnEl.innerHTML = p.name ? String(p.name).replace(/</g,'&lt;') : 'नया ग्राहक <span style="font-size:11px;font-weight:700;opacity:0.75;">(Guest Customer)</span>';
+    if (dpEl) dpEl.innerHTML = p.phone ? ('📱 +91 ' + p.phone) : 'नीचे मोबाइल नंबर सेव करें<span class="acc-en-sub">Add mobile number below</span>';
+    if (daEl) {
+      const tag = p.activeAddrType === 'office' && p.addrOffice ? '🏪 दुकान/ऑफिस: ' : '🏠 घर: ';
+      daEl.textContent = p.addr ? (tag + p.addr) : '📍 तोकापाल, बस्तर (छ.ग.)';
+    }
+
+    // Address switcher bar (visible once profile saved)
+    const swBar = document.getElementById('accAddrSwitchBar');
+    const btnHome = document.getElementById('accAddrBtnHome');
+    const btnOff = document.getElementById('accAddrBtnOffice');
+    if (swBar) {
+      swBar.style.display = hasSaved ? 'flex' : 'none';
+      if (btnHome) btnHome.classList.toggle('active', p.activeAddrType !== 'office');
+      if (btnOff) {
+        btnOff.classList.toggle('active', p.activeAddrType === 'office' && Boolean(p.addrOffice));
+        btnOff.innerHTML = p.addrOffice ? '<span>🏪 दुकान / ऑफिस</span><span class="acc-en-sub">Shop / Office</span>' : '<span>➕ दुकान/ऑफिस जोड़ें</span><span class="acc-en-sub">Add Shop / Office</span>';
+      }
+    }
+
+    // Auto-collapse form if saved, auto-open for first-time guest
+    const wrap = document.getElementById('accEditFormWrap');
+    const toggleBtn = document.getElementById('accEditToggleBtn');
+    const cancelBtn = document.getElementById('accCancelEditBtn');
+    if (wrap && !wrap.dataset.userToggled) {
+      wrap.style.display = hasSaved ? 'none' : 'block';
+    }
+    if (toggleBtn && wrap) {
+      toggleBtn.innerHTML = wrap.style.display !== 'none' ? '✕ बंद<span class="acc-en-sub">Close</span>' : '✏️ बदलें<span class="acc-en-sub">Edit</span>';
+    }
+    if (cancelBtn) cancelBtn.style.display = hasSaved ? 'inline-block' : 'none';
+
+    const ni = document.getElementById('accNameInp');
+    const pi = document.getElementById('accPhoneInp');
+    const ai = document.getElementById('accAddrInp');
+    const oi = document.getElementById('accOfficeAddrInp');
+    if (ni && document.activeElement !== ni) ni.value = p.name;
+    if (pi && document.activeElement !== pi) pi.value = p.phone;
+    if (ai && document.activeElement !== ai) ai.value = p.addrHome;
+    if (oi && document.activeElement !== oi) oi.value = p.addrOffice;
+
+    // Orders stats + Live Active Order Banner
+    const allOrders = typeof getSavedOrders === 'function' ? getSavedOrders() : [];
+    const activeOrders = allOrders.filter(o => o && !['COMPLETED', 'CANCELLED'].includes(String(o.status || '').toUpperCase()));
+    const totalSpent = allOrders.reduce((s, o) => {
+      if (!o || String(o.status || '').toUpperCase() === 'CANCELLED') return s;
+      return s + (Number(o.totalAmount) || 0);
+    }, 0);
+
+    const stTot = document.getElementById('accStatTotal');
+    const stAct = document.getElementById('accStatActive');
+    const stSpt = document.getElementById('accStatSpent');
+    const tabCnt = document.getElementById('accTabOrderCount');
+    if (stTot) stTot.textContent = String(allOrders.length);
+    if (stAct) stAct.textContent = String(activeOrders.length);
+    if (stSpt) stSpt.textContent = '₹' + Math.round(totalSpent);
+    if (tabCnt) tabCnt.textContent = String(allOrders.length);
+
+    // Unread notification badge inside Account
+    try {
+      const notifBadge = document.getElementById('accNotifBadge');
+      const notifs = JSON.parse(localStorage.getItem('mp_cust_notifs_v1') || '[]');
+      const unread = Array.isArray(notifs) ? notifs.filter(n => n && !n.read).length : 0;
+      if (notifBadge) {
+        notifBadge.style.display = unread > 0 ? 'inline-block' : 'none';
+        notifBadge.textContent = String(unread);
+      }
+    } catch (e) {}
+
+    // Live Active Order Banner
+    const banner = document.getElementById('accLiveOrderBanner');
+    const bText = document.getElementById('accLiveOrderText');
+    const bActs = document.getElementById('accLiveOrderActions');
+    if (banner && bText && bActs) {
+      if (activeOrders.length > 0) {
+        const latest = activeOrders[0];
+        const st = String(latest.status || 'PENDING').toUpperCase();
+        const stMap = {
+          'PRICE_QUOTED': '💰 रेट तय हुआ — पेमेंट बाकी<span class="acc-en-sub" style="color:#5b21b6;">Price Quoted — Payment Pending</span>',
+          'UTR_SUBMITTED': '⏳ UPI UTR दुकान जांच में<span class="acc-en-sub" style="color:#64748b;">UPI Payment Under Shop Review</span>',
+          'CONFIRMED': '✅ दुकान ने ऑर्डर कन्फर्म किया<span class="acc-en-sub" style="color:#1d4ed8;">Order Confirmed by Shop</span>',
+          'SHIPPED': '📦 डिलीवरी के लिए निकल चुका है<span class="acc-en-sub" style="color:#0369a1;">Out for Delivery</span>',
+          'PENDING': '⏳ ऑर्डर पेंडिंग (दुकान कन्फर्म बाकी)<span class="acc-en-sub" style="color:#b45309;">Order Pending Shop Confirmation</span>',
+          'NEW': '⏳ ऑर्डर पेंडिंग (दुकान कन्फर्म बाकी)<span class="acc-en-sub" style="color:#b45309;">Order Pending Shop Confirmation</span>'
+        };
+        const stLabel = stMap[st] || '⏳ चालू ऑर्डर';
+        const amtNum = Number(latest.totalAmount || 0);
+        const amtText = amtNum > 0 ? (' • ₹' + amtNum) : ' • रेट तय होना बाकी';
+        const moreText = activeOrders.length > 1 ? ` (+${activeOrders.length - 1} और चालू)` : '';
+        bText.innerHTML = `<div style="font-size:11.5px; color:#64748b; font-weight:700;">#${String(latest.id || '').replace(/</g,'&lt;')}${amtText}${moreText}</div><div style="margin-top:2px; color:#0f172a;">${stLabel}</div>`;
+
+        if (st === 'PRICE_QUOTED' && typeof openCustomPayModal === 'function') {
+          banner.style.background = 'linear-gradient(135deg,#f5f3ff,#ede9fe)';
+          banner.style.borderColor = '#8b5cf6';
+          bActs.innerHTML = `
+            <button type="button" onclick="openCustomPayModal('${String(latest.id).replace(/'/g, "\\'")}')"
+              style="flex:1; min-height:38px; border:none; border-radius:9px; background:linear-gradient(135deg,#7c3aed,#5b21b6); color:#fff; font-size:12.5px; font-weight:900; cursor:pointer;">
+              💳 ₹${amtNum} UPI पेमेंट करें<span class="acc-en-sub" style="color:#ede9fe;">Pay ₹${amtNum} via UPI</span>
+            </button>
+            <button type="button" onclick="setCustomerOrdersFilter('ACTIVE'); switchAccountTab('orders');"
+              style="min-height:38px; padding:0 12px; border:1px solid #c4b5fd; border-radius:9px; background:#fff; color:#5b21b6; font-size:12px; font-weight:800; cursor:pointer;">
+              देखें
+            </button>`;
+        } else {
+          banner.style.background = 'linear-gradient(135deg,#fffbeb,#fef3c7)';
+          banner.style.borderColor = '#f59e0b';
+          bActs.innerHTML = `
+            <button type="button" onclick="setCustomerOrdersFilter('ACTIVE'); switchAccountTab('orders');"
+              style="flex:1; min-height:38px; border:none; border-radius:9px; background:#d97706; color:#fff; font-size:12.5px; font-weight:900; cursor:pointer;">
+              📦 ऑर्डर ट्रैक करें<span class="acc-en-sub" style="color:#fef3c7;">Track Order</span>
+            </button>`;
+        }
+        banner.style.display = 'block';
+      } else {
+        banner.style.display = 'none';
+      }
+    }
+  };
+
+  window.saveAccountProfileFromModal = function() {
+    const name = (document.getElementById('accNameInp')?.value || '').trim();
+    const phone = (document.getElementById('accPhoneInp')?.value || '').replace(/\D/g, '').slice(-10);
+    const addrHome = (document.getElementById('accAddrInp')?.value || '').trim();
+    const addrOffice = (document.getElementById('accOfficeAddrInp')?.value || '').trim();
+    if (phone.length !== 10) {
+      if (typeof showToast === 'function') showToast('कृपया सही 10 अंकों का मोबाइल नंबर डालें।');
+      document.getElementById('accPhoneInp')?.focus();
+      return;
+    }
+    if (!name) {
+      if (typeof showToast === 'function') showToast('कृपया अपना पूरा नाम लिखें।');
+      document.getElementById('accNameInp')?.focus();
+      return;
+    }
+    if (!addrHome && !addrOffice) {
+      if (typeof showToast === 'function') showToast('कृपया तोकापाल का डिलीवरी पता लिखें।');
+      document.getElementById('accAddrInp')?.focus();
+      return;
+    }
+    const existing = getFullProfile();
+    const nextType = (existing.activeAddrType === 'office' && addrOffice) ? 'office' : 'home';
+    const saved = window.saveCustomerProfile(name, phone, nextType === 'office' ? addrOffice : addrHome, {
+      addrHome: addrHome || addrOffice,
+      addrOffice,
+      activeAddrType: nextType
+    });
+    syncProfileToCheckoutAndCustom(saved);
+
+    const wrap = document.getElementById('accEditFormWrap');
+    if (wrap) {
+      wrap.dataset.userToggled = '';
+      wrap.style.display = 'none';
+    }
+    window.renderMyAccountSummary();
+    if (typeof showToast === 'function') showToast('✅ आपका अकाउंट और पता सेव हो गया!');
+    // Also sync live order statuses with Shop App for this phone
+    if (typeof lookupCustomerByPhone === 'function') {
+      lookupCustomerByPhone(phone, true);
+    }
+  };
+
+  window.clearSavedCustomerAccount = function() {
+    if (!confirm('क्या आप इस फोन से सेव नाम, मोबाइल और पता साफ़ करना चाहते हैं? (आपका पुराना ऑर्डर इतिहास सुरक्षित रहेगा।)')) return;
+    try { localStorage.removeItem('mp_cust_profile_v1'); } catch (e) {}
+    const wrap = document.getElementById('accEditFormWrap');
+    if (wrap) wrap.dataset.userToggled = '';
+    window.renderMyAccountSummary();
+    if (typeof showToast === 'function') showToast('🔄 प्रोफ़ाइल साफ़ हो गई — अब नया नंबर डाल सकते हैं।');
+  };
+
+  window.refreshAccountLiveStatus = async function() {
+    const btn = document.getElementById('accLiveRefreshBtn');
+    const p = getFullProfile();
+    const orders = typeof getSavedOrders === 'function' ? getSavedOrders() : [];
+    const targetPhone = p.phone || (orders[0] && String(orders[0].phone || '').replace(/\D/g, '').slice(-10)) || '';
+    if (btn) { btn.disabled = true; btn.innerHTML = '⏳ जांच...<span class="acc-en-sub">Checking</span>'; }
+    try {
+      if (targetPhone.length === 10 && typeof lookupCustomerByPhone === 'function') {
+        await lookupCustomerByPhone(targetPhone, true);
+      } else if (typeof pollLiveOrderStatuses === 'function') {
+        await pollLiveOrderStatuses();
+      }
+      window.renderMyAccountSummary();
+      if (typeof showToast === 'function') showToast('✅ दुकान से लाइव ऑर्डर स्टेटस अपडेट हो गया!');
+    } catch (e) {
+      if (typeof showToast === 'function') showToast('नेटवर्क धीमा है — कृपया दोबारा कोशिश करें।');
+    } finally {
+      if (btn) { btn.disabled = false; btn.innerHTML = '🔄 रिफ्रेश<span class="acc-en-sub">Refresh</span>'; }
+    }
+  };
+
+  window.shareDoorstepApp = function() {
+    const shareText = '🏪 Manish Photocopy & Stationery (तोकापाल) — अब घर बैठे स्टेशनरी, कॉपी, पेन और प्रिंट मंगाएं! ₹100+ पर फ्री डिलीवरी (सिर्फ़ तोकापाल)। अभी ऑर्डर करें: https://manishphotocopytkp.github.io/manish-doorstep/';
+    if (navigator.share) {
+      navigator.share({
+        title: 'Manish Photocopy & Stationery - Tokapal',
+        text: shareText,
+        url: 'https://manishphotocopytkp.github.io/manish-doorstep/'
+      }).catch(() => {
+        window.location.href = 'https://wa.me/?text=' + encodeURIComponent(shareText);
+      });
+    } else {
+      window.location.href = 'https://wa.me/?text=' + encodeURIComponent(shareText);
+    }
+  };
+
+  // Ensure background status polling also refreshes Account Live Banner when modal is open
+  const origRenderOrders = window.renderMyOrdersList;
+  if (typeof origRenderOrders === 'function') {
+    window.renderMyOrdersList = function() {
+      const res = origRenderOrders.apply(this, arguments);
+      try {
+        const modal = document.getElementById('myOrdersModal');
+        if (modal && modal.classList.contains('open')) {
+          window.renderMyAccountSummary();
+        }
+      } catch (e) {}
+      return res;
+    };
+  }
+})();
+</script>
+
+<script id="homepagePolishV5JS">
+(function() {
+  window.toggleSearchClearBtn = function() {
+    const sb = document.getElementById('searchBox');
+    const btn = document.getElementById('searchClearBtn');
+    if (!sb || !btn) return;
+    btn.style.display = (sb.value && sb.value.length > 0) ? 'flex' : 'none';
+  };
+
+  window.clearHomeSearch = function() {
+    const sb = document.getElementById('searchBox');
+    if (sb) {
+      sb.value = '';
+      toggleSearchClearBtn();
+      if (typeof renderProducts === 'function') renderProducts();
+      sb.focus();
+    }
+  };
+
+  window.openCustomOrderWithSearch = function() {
+    const q = (document.getElementById('searchBox')?.value || '').trim();
+    if (typeof openCustomOrderModal === 'function') {
+      openCustomOrderModal();
+      setTimeout(() => {
+        const itemInp = document.getElementById('customItemName')
+          || document.querySelector('#customOrderModal input[type="text"], #customOrderModal textarea');
+        if (itemInp && q && !itemInp.value) {
+          itemInp.value = q;
+        }
+      }, 100);
+    }
+  };
+
+  // Back-to-top visibility + avoid overlap with bottom cart bar
+  function syncBackToTop() {
+    const btn = document.getElementById('backToTopBtn');
+    if (!btn) return;
+    const show = (window.scrollY || document.documentElement.scrollTop || 0) > 360;
+    btn.classList.toggle('show', show);
+    const bar = document.getElementById('bottomBar');
+    const barVisible = bar && bar.style.display !== 'none';
+    btn.classList.toggle('cart-up', Boolean(barVisible));
+  }
+  window.addEventListener('scroll', syncBackToTop, { passive: true });
+
+  // Sync sticky top offset dynamically to actual header height
+  function syncStickyTop() {
+    const hdr = document.querySelector('.app-header');
+    const st = document.getElementById('stickyHomeControls');
+    if (hdr && st) {
+      st.style.top = Math.max(40, Math.round(hdr.getBoundingClientRect().height) - 1) + 'px';
+    }
+  }
+  window.addEventListener('resize', syncStickyTop, { passive: true });
+  setTimeout(syncStickyTop, 120);
+
+  // Enhance updateCartUI with Free-Delivery Progress Bar + Back-to-Top sync
+  const origUpdateCartUI = window.updateCartUI;
+  if (typeof origUpdateCartUI === 'function') {
+    window.updateCartUI = function() {
+      const res = origUpdateCartUI.apply(this, arguments);
+      try {
+        const stats = typeof getCartStats === 'function' ? getCartStats() : null;
+        const hint = document.getElementById('barHint');
+        if (stats && hint && stats.totalQty > 0) {
+          const threshold = 100;
+          const pct = Math.min(100, Math.round((Number(stats.subtotal || 0) / threshold) * 100));
+          const remain = Math.max(0, Math.ceil(threshold - Number(stats.subtotal || 0)));
+          const msg = remain <= 0
+            ? '🎉 ₹100+ फ्री होम डिलीवरी अनलॉक! (Free Delivery)'
+            : `🚚 ₹${remain} और जोड़ें = फ्री डिलीवरी! (Add ₹${remain} for Free Delivery)`;
+          hint.innerHTML = `<div>${msg}</div><div class="free-ship-track"><div class="free-ship-fill" style="width:${pct}%;"></div></div>`;
+        }
+        syncBackToTop();
+      } catch (e) {}
+      return res;
+    };
+  }
+
+  // PC Keyboard Shortcuts: Ctrl+K or '/' focuses Search; Esc closes open modals
+  document.addEventListener('keydown', function(e) {
+    const tag = (e.target && e.target.tagName || '').toLowerCase();
+    const inInput = tag === 'input' || tag === 'textarea' || tag === 'select';
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      const sb = document.getElementById('searchBox');
+      if (sb) { sb.focus(); sb.select(); }
+      return;
+    }
+    if (!inInput && e.key === '/') {
+      e.preventDefault();
+      const sb = document.getElementById('searchBox');
+      if (sb) sb.focus();
+      return;
+    }
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-bg.open').forEach(m => m.classList.remove('open'));
+      if (typeof syncModalScrollLock === 'function') syncModalScrollLock();
+    }
+  });
+})();
+</script>
+
+<style id="latestArrivalsV5CSS">
+  #latestArrivalsRail::-webkit-scrollbar { height: 4px; }
+  #latestArrivalsRail::-webkit-scrollbar-thumb { background: #a5b4fc; border-radius: 999px; }
+  .la-card {
+    flex: 0 0 138px;
+    scroll-snap-align: start;
+    background: #fff;
+    border: 1.5px solid #e0e7ff;
+    border-radius: 12px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 2px 6px rgba(30, 27, 75, 0.06);
+    position: relative;
+  }
+  .la-new-badge {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    background: linear-gradient(135deg,#4f46e5,#7c3aed);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 900;
+    padding: 2px 6px;
+    border-radius: 999px;
+    letter-spacing: 0.3px;
+    z-index: 2;
+  }
+</style>
+<script id="latestArrivalsV5JS">
+(function() {
+  const STATIC_KNOWN_CATS = new Set([
+    'ALL', 'Copy / Notebook', 'Pens', 'Guides & Book', 'Sports',
+    'Spiral / Bottle Rings', 'Kids Toys / Khilone', 'Compass Box',
+    'Tape', 'Chart Paper', 'Keyrings', 'Water Bottle',
+    'Stationery & Paper', 'Other / Daily Needs'
+  ]);
+
+  function getLatestSortedProducts() {
+    if (typeof PRODUCTS === 'undefined' || !Array.isArray(PRODUCTS)) return [];
+    const items = PRODUCTS.filter(p => p && !/उधार|udhaar/i.test(String(p.category || '')));
+    // Score: items with updatedAt or in brand-new categories or cloud-added ('pub_' or high id) rise to top
+    return items.map((p, idx) => {
+      const ts = p.updatedAt ? (Date.parse(p.updatedAt) || 0) : 0;
+      const isNewCat = !STATIC_KNOWN_CATS.has(String(p.category || '').trim());
+      const isCloudNew = String(p.id || '').startsWith('pub_') || ts > 0 || isNewCat;
+      return { p, idx, ts, isNewCat, isCloudNew };
+    }).sort((a, b) => {
+      if (b.ts !== a.ts) return b.ts - a.ts;
+      if (a.isNewCat !== b.isNewCat) return a.isNewCat ? -1 : 1;
+      if (a.isCloudNew !== b.isCloudNew) return a.isCloudNew ? -1 : 1;
+      return a.idx - b.idx;
+    });
+  }
+
+  window.renderLatestArrivalsStrip = function() {
+    const sec = document.getElementById('latestArrivalsSection');
+    const rail = document.getElementById('latestArrivalsRail');
+    if (!sec || !rail) return;
+    const q = (document.getElementById('searchBox')?.value || '').trim();
+    const curCat = (typeof activeCat !== 'undefined') ? activeCat : 'ALL';
+    if (curCat !== 'ALL' || q.length > 0) {
+      sec.style.display = 'none';
+      return;
+    }
+    const sorted = getLatestSortedProducts().slice(0, 10);
+    if (!sorted.length) {
+      sec.style.display = 'none';
+      return;
+    }
+    sec.style.display = 'block';
+    rail.innerHTML = sorted.map(({ p, isNewCat }) => {
+      const qty = (typeof cart !== 'undefined' && cart[p.id]) ? Number(cart[p.id]) : 0;
+      const hasStock = typeof p.stock === 'number' && !Number.isNaN(p.stock);
+      const outOfStock = hasStock && p.stock <= 0;
+      const imgUrl = (Array.isArray(p.photos) && p.photos[0]) ? p.photos[0] : (p.photo || '');
+      const safeName = String(p.name || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      const safeCat = String(p.category || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      const safeId = String(p.id).replace(/'/g, "\\'");
+      const imgHtml = imgUrl
+        ? `<img src="${imgUrl}" alt="${safeName}" loading="lazy" style="width:100%; height:74px; object-fit:contain; border-radius:8px; background:#f8fafc; margin-bottom:6px;">`
+        : `<div style="width:100%; height:74px; border-radius:8px; background:linear-gradient(135deg,#eef2ff,#f1f5f9); display:flex; align-items:center; justify-content:center; font-size:26px; margin-bottom:6px;">🛍️</div>`;
+      const actionHtml = outOfStock
+        ? `<div style="text-align:center; font-size:10.5px; font-weight:800; color:#dc2626; background:#fef2f2; border-radius:7px; padding:4px;">Out of Stock</div>`
+        : (qty > 0
+            ? `<div style="display:flex; align-items:center; justify-content:space-between; background:#ecfdf5; border:1px solid #059669; border-radius:8px; overflow:hidden;">
+                 <button type="button" onclick="changeQty('${safeId}',-1)" style="width:28px; height:28px; border:none; background:#059669; color:#fff; font-weight:900; cursor:pointer;">−</button>
+                 <span style="font-size:12px; font-weight:900; color:#065f46;">${qty}</span>
+                 <button type="button" onclick="changeQty('${safeId}',1)" style="width:28px; height:28px; border:none; background:#059669; color:#fff; font-weight:900; cursor:pointer;">+</button>
+               </div>`
+            : `<button type="button" onclick="changeQty('${safeId}',1)" style="width:100%; height:28px; border:none; border-radius:8px; background:#059669; color:#fff; font-size:11.5px; font-weight:800; cursor:pointer;">+ Add</button>`);
+      return `<div class="la-card">
+        <span class="la-new-badge">${isNewCat ? '✨ NEW CAT' : '✨ NEW'}</span>
+        <div>
+          ${imgHtml}
+          <div style="font-size:10px; font-weight:800; color:#4f46e5; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${safeCat}</div>
+          <div style="font-size:11.5px; font-weight:800; color:#0f172a; line-height:1.25; height:29px; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; margin-top:2px;">${safeName}</div>
+        </div>
+        <div style="margin-top:6px;">
+          <div style="font-size:13px; font-weight:900; color:#047857; margin-bottom:4px;">₹${Number(p.price || 0)}</div>
+          ${actionHtml}
+        </div>
+      </div>`;
+    }).join('');
+  };
+
+  // Wrap renderCategories to inject "✨ नया सामान (Latest)" pill & highlight newly added categories
+  const origRenderCategories = window.renderCategories;
+  if (typeof origRenderCategories === 'function') {
+    window.renderCategories = function() {
+      const res = origRenderCategories.apply(this, arguments);
+      try {
+        const bar = document.getElementById('catBar');
+        if (bar) {
+          const isLatest = (typeof activeCat !== 'undefined' && activeCat === 'LATEST');
+          const latestBtn = document.createElement('button');
+          latestBtn.type = 'button';
+          latestBtn.className = 'cat-pill' + (isLatest ? ' active' : '');
+          latestBtn.setAttribute('onclick', "selectCategory('LATEST')");
+          latestBtn.style.cssText = isLatest
+            ? 'background:#4f46e5;color:#fff;border-color:#4f46e5;'
+            : 'background:#eef2ff;color:#3730a3;border-color:#a5b4fc;';
+          latestBtn.textContent = '✨ नया सामान (Latest)';
+          // Insert right after the first pill (ALL PRODUCTS)
+          if (bar.children.length > 0) {
+            bar.insertBefore(latestBtn, bar.children[1] || null);
+          } else {
+            bar.appendChild(latestBtn);
+          }
+          // Highlight any brand-new custom category chips with ✨
+          Array.from(bar.querySelectorAll('button.cat-pill')).forEach(btn => {
+            const txt = (btn.textContent || '').trim();
+            if (txt && !txt.startsWith('ALL') && !txt.startsWith('🔥') && !txt.startsWith('✨') && !STATIC_KNOWN_CATS.has(txt)) {
+              btn.textContent = '✨ ' + txt;
+            }
+          });
+        }
+      } catch (e) {}
+      return res;
+    };
+  }
+
+  // Wrap renderProducts to support activeCat === 'LATEST' and keep Latest Strip synced
+  const origRenderProducts = window.renderProducts;
+  if (typeof origRenderProducts === 'function') {
+    window.renderProducts = function() {
+      const isLatestMode = (typeof activeCat !== 'undefined' && activeCat === 'LATEST');
+      if (isLatestMode) {
+        // Temporarily switch activeCat to ALL + sortMode to modified so all items render newest-first
+        const sortEl = document.getElementById('sortSelect');
+        const prevSort = sortEl ? sortEl.value : 'default';
+        activeCat = 'ALL';
+        if (sortEl) sortEl.value = 'modified';
+        const res = origRenderProducts.apply(this, arguments);
+        activeCat = 'LATEST';
+        if (sortEl) sortEl.value = prevSort;
+        window.renderLatestArrivalsStrip();
+        return res;
+      }
+      const res = origRenderProducts.apply(this, arguments);
+      window.renderLatestArrivalsStrip();
+      return res;
+    };
+  }
+
+  setTimeout(() => {
+    if (typeof renderCategories === 'function') renderCategories();
+    window.renderLatestArrivalsStrip();
+  }, 150);
+})();
+</script>
+
 </body>
 </html>
