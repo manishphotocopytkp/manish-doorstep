@@ -5221,13 +5221,23 @@ async function submitCustomOrderUtr() {
           } else {
             bar.appendChild(latestBtn);
           }
-          // Highlight any brand-new custom category chips with ✨
+          // Highlight AND move brand-new custom categories right to the front (after Offers) so they're visible immediately!
+          const newCatBtns = [];
           Array.from(bar.querySelectorAll('button.cat-pill')).forEach(btn => {
             const txt = (btn.textContent || '').trim();
             if (txt && !txt.startsWith('ALL') && !txt.startsWith('🔥') && !txt.startsWith('✨') && !STATIC_KNOWN_CATS.has(txt)) {
               btn.textContent = '✨ ' + txt;
+              if (!btn.classList.contains('active')) {
+                btn.style.background = '#f5f3ff';
+                btn.style.borderColor = '#a78bfa';
+                btn.style.color = '#5b21b6';
+              }
+              newCatBtns.push(btn);
             }
           });
+          // Anchor right after Offers (index 3: ALL, Latest, Offers)
+          const anchorNode = bar.children[3] || null;
+          newCatBtns.forEach(nb => bar.insertBefore(nb, anchorNode));
         }
       } catch (e) {}
       return res;
