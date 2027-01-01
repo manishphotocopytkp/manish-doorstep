@@ -1152,6 +1152,100 @@
     #productGrid.grid { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
   }
 </style>
+<style id="catBarPcScrollFixCss">
+  .cat-bar-scroll-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 4px;
+    position: relative;
+  }
+  .cat-bar-scroll-row #catBar.cat-bar {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-bottom: 0;
+    padding-bottom: 6px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+  .cat-scroll-arrow {
+    flex: 0 0 auto;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    color: #1e293b;
+    font-size: 13px;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    transition: opacity 0.15s ease, background 0.15s ease, transform 0.1s ease;
+    user-select: none;
+    padding: 0;
+  }
+  .cat-scroll-arrow:hover {
+    background: #eef2ff;
+    border-color: #6366f1;
+    color: #3730a3;
+  }
+  .cat-scroll-arrow:active { transform: scale(0.94); }
+  .cat-scroll-arrow.is-edge {
+    opacity: 0.32;
+    cursor: default;
+  }
+  .cat-scroll-arrow.is-hidden {
+    display: none !important;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .cat-bar-scroll-row #catBar.cat-bar {
+      scrollbar-width: thin !important;
+      scrollbar-color: #94a3b8 #f1f5f9 !important;
+      padding-bottom: 8px;
+    }
+    .cat-bar-scroll-row #catBar.cat-bar::-webkit-scrollbar {
+      display: block !important;
+      height: 6px;
+    }
+    .cat-bar-scroll-row #catBar.cat-bar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 999px;
+    }
+    .cat-bar-scroll-row #catBar.cat-bar::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 999px;
+    }
+    .cat-bar-scroll-row #catBar.cat-bar::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+    #latestArrivalsTrack {
+      scrollbar-width: thin !important;
+      scrollbar-color: #94a3b8 #eef2ff !important;
+      padding-bottom: 6px;
+    }
+    #latestArrivalsTrack::-webkit-scrollbar {
+      display: block !important;
+      height: 6px;
+    }
+    #latestArrivalsTrack::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 999px;
+    }
+  }
+  @media (max-width: 640px) {
+    .cat-scroll-arrow {
+      width: 28px;
+      height: 28px;
+      font-size: 11px;
+    }
+  }
+</style>
 </head>
 <body>
 
@@ -1248,8 +1342,10 @@
         <option value="price_high">💎 High–Low</option>
       </select>
     </div>
-    <div id="catBarScrollRow" style="display:flex; align-items:center; margin-bottom:4px;">
+    <div id="catBarScrollRow" class="cat-bar-scroll-row">
+      <button type="button" id="catScrollLeftBtn" class="cat-scroll-arrow" aria-label="Scroll categories left" onclick="scrollCatBarBy(-260)">◀</button>
       <div id="catBar" class="cat-bar"></div>
+      <button type="button" id="catScrollRightBtn" class="cat-scroll-arrow" aria-label="Scroll categories right" onclick="scrollCatBarBy(260)">▶</button>
     </div>
   </div>
   <section id="latestArrivalsSection" style="display:none; margin:4px 0 12px; padding:10px 10px 11px; border-radius:14px; background:linear-gradient(135deg,#eef2ff,#f0fdf4); border:1.5px solid #c7d2fe;">
@@ -5290,6 +5386,111 @@ async function submitCustomOrderUtr() {
     if (document.visibilityState === 'visible') maybeRefreshCatalog();
   });
   window.addEventListener('focus', maybeRefreshCatalog);
+})();
+</script>
+<script id="catBarPcScrollFixJs">
+(function() {
+  window.scrollCatBarBy = function(delta) {
+    const bar = document.getElementById('catBar');
+    if (!bar) return;
+    try {
+      bar.scrollBy({ left: delta, behavior: 'smooth' });
+    } catch (e) {
+      bar.scrollLeft += delta;
+    }
+    setTimeout(updateCatScrollArrows, 220);
+  };
+
+  function updateCatScrollArrows() {
+    const bar = document.getElementById('catBar');
+    const leftBtn = document.getElementById('catScrollLeftBtn');
+    const rightBtn = document.getElementById('catScrollRightBtn');
+    if (!bar || !leftBtn || !rightBtn) return;
+    const maxScroll = Math.max(0, bar.scrollWidth - bar.clientWidth);
+    const hasOverflow = maxScroll > 6;
+    leftBtn.classList.toggle('is-hidden', !hasOverflow);
+    rightBtn.classList.toggle('is-hidden', !hasOverflow);
+    if (hasOverflow) {
+      leftBtn.classList.toggle('is-edge', bar.scrollLeft <= 3);
+      rightBtn.classList.toggle('is-edge', bar.scrollLeft >= maxScroll - 3);
+    }
+  }
+  window.updateCatScrollArrows = updateCatScrollArrows;
+
+  function enableHorizontalWheelAndDrag(el, onUpdate) {
+    if (!el || el.dataset.hScrollBound === '1') return;
+    el.dataset.hScrollBound = '1';
+
+    // Mouse wheel vertical -> horizontal scroll
+    el.addEventListener('wheel', function(e) {
+      if (el.scrollWidth <= el.clientWidth + 4) return;
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        e.preventDefault();
+        el.scrollLeft += e.deltaY;
+        if (onUpdate) onUpdate();
+      }
+    }, { passive: false });
+
+    // Click & drag on desktop mouse
+    let isDown = false, startX = 0, startScroll = 0, dragged = false;
+    el.addEventListener('mousedown', function(e) {
+      if (e.button !== 0) return;
+      isDown = true;
+      dragged = false;
+      startX = e.pageX;
+      startScroll = el.scrollLeft;
+    });
+    window.addEventListener('mousemove', function(e) {
+      if (!isDown) return;
+      const dx = e.pageX - startX;
+      if (Math.abs(dx) > 6) dragged = true;
+      if (dragged) {
+        el.scrollLeft = startScroll - dx;
+        if (onUpdate) onUpdate();
+      }
+    });
+    window.addEventListener('mouseup', function() {
+      if (!isDown) return;
+      isDown = false;
+      if (dragged) {
+        setTimeout(function() { dragged = false; }, 30);
+      }
+    });
+    el.addEventListener('click', function(e) {
+      if (dragged) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
+    el.addEventListener('scroll', function() {
+      if (onUpdate) onUpdate();
+    }, { passive: true });
+  }
+
+  function initCatBarScroll() {
+    const bar = document.getElementById('catBar');
+    if (bar) {
+      enableHorizontalWheelAndDrag(bar, updateCatScrollArrows);
+      const mo = new MutationObserver(function() {
+        setTimeout(updateCatScrollArrows, 60);
+      });
+      mo.observe(bar, { childList: true, subtree: false });
+      updateCatScrollArrows();
+    }
+    const latestTrack = document.getElementById('latestArrivalsTrack');
+    if (latestTrack) {
+      enableHorizontalWheelAndDrag(latestTrack);
+    }
+    window.addEventListener('resize', updateCatScrollArrows, { passive: true });
+    setTimeout(updateCatScrollArrows, 250);
+    setTimeout(updateCatScrollArrows, 900);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCatBarScroll);
+  } else {
+    initCatBarScroll();
+  }
 })();
 </script>
 </body>
