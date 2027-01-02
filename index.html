@@ -2220,11 +2220,12 @@
           </div>
           <div id="geoStatusPill" class="geo-status-pill info">सही डिलीवरी चार्ज जानने के लिए ऊपर <strong>"📍 Check Location / लोकेशन चेक"</strong> दबाएँ, या नीचे अपना एरिया चुनें।</div>
           <select id="deliveryZoneSelect" class="geo-zone-select" onchange="onManualZoneSelectChange(this.value)">
-            <option value="ZONE_1">🟢 तोकापाल लोकल (0–5 km) — ₹100+ फ्री (नीचे ₹10) • COD &amp; UPI</option>
-            <option value="ZONE_2">🟡 आस-पास के गाँव (5–10 km) — ₹300+ फ्री (नीचे ₹30) • सिर्फ़ UPI</option>
+            <option value="ZONE_1">🟢 तोकापाल बाज़ार (0–2 km) — ₹100+ फ्री (नीचे ₹5) • COD &amp; UPI</option>
+            <option value="ZONE_2">🔵 आस-पास के पारा/गाँव (2–5 km) — ₹150+ फ्री (नीचे ₹10) • COD &amp; UPI</option>
+            <option value="ZONE_3">🟡 दूर के क्षेत्र (5–10 km) — ₹300+ फ्री (नीचे ₹30) • सिर्फ़ UPI</option>
             <option value="SELF_PICKUP">🏪 दुकान से खुद लें (Self-Pickup, गांधी चौक) — ₹0 डिलीवरी</option>
           </select>
-          <div class="geo-slab-note">💡 5 km के अंदर ₹100+ पर फ्री डिलीवरी | 5–10 km के लिए ₹30 डिलीवरी (₹300+ पर फ्री) और Prepaid UPI ज़रूरी है।</div>
+          <div class="geo-slab-note">💡 0–2 km: ₹5 (₹100+ फ्री) | 2–5 km: ₹10 (₹150+ फ्री) | 5–10 km: ₹30 (₹300+ फ्री, सिर्फ़ UPI)</div>
         </div>
         <label class="check-row">
           <input type="checkbox" id="tokapalConfirm">
@@ -2575,7 +2576,7 @@
   const SHOP_UPI_ID = '7000017193@okbizaxis';
   const SHOP_UPI_NAME = 'Manish Photocopy';
   const FREE_DELIVERY_MIN = 100;
-  const SMALL_ORDER_DELIVERY_FEE = 10;
+  const SMALL_ORDER_DELIVERY_FEE = 5;
   const COD_EXTRA_FEE = 10;
   const FREE_COD_MIN = 500;
 
@@ -3284,13 +3285,18 @@
     return String(Math.round(n * 100) / 100);
   }
 
-  // === Gandhi Chowk, Tokapal (Bastar, C.G.) — 10 km 2-Zone GPS Verification ===
+  // === Gandhi Chowk, Tokapal (Bastar, C.G.) — 10 km 3-Zone GPS Verification ===
   const SHOP_ORIGIN_LAT = 19.01112;
   const SHOP_ORIGIN_LNG = 81.89033;
-  const ZONE_1_MAX_KM = 5.0;
-  const ZONE_2_MAX_KM = 10.0;
-  const ZONE_2_DELIVERY_FEE = 30;
-  const ZONE_2_FREE_MIN = 300;
+  const ZONE_1_MAX_KM = 2.0;
+  const ZONE_1_DELIVERY_FEE = 5;
+  const ZONE_1_FREE_MIN = 100;
+  const ZONE_2_MAX_KM = 5.0;
+  const ZONE_2_DELIVERY_FEE = 10;
+  const ZONE_2_FREE_MIN = 150;
+  const ZONE_3_MAX_KM = 10.0;
+  const ZONE_3_DELIVERY_FEE = 30;
+  const ZONE_3_FREE_MIN = 300;
 
   let deliveryZoneState = {
     zone: 'ZONE_1',
@@ -3318,6 +3324,7 @@
     let zone = 'OUT_OF_RANGE';
     if (dist <= ZONE_1_MAX_KM) zone = 'ZONE_1';
     else if (dist <= ZONE_2_MAX_KM) zone = 'ZONE_2';
+    else if (dist <= ZONE_3_MAX_KM) zone = 'ZONE_3';
     deliveryZoneState = { zone, gpsVerified: true, distanceKm: dist, lat, lng, mapsLink };
     updateGeoZoneUI();
     if (typeof renderCartModal === 'function' && document.getElementById('cartModal')?.classList.contains('open')) {
@@ -3330,6 +3337,8 @@
     const v = String(val || 'ZONE_1');
     if (v === 'SELF_PICKUP') {
       deliveryZoneState = { ...deliveryZoneState, zone: 'SELF_PICKUP' };
+    } else if (v === 'ZONE_3') {
+      deliveryZoneState = { zone: 'ZONE_3', gpsVerified: false, distanceKm: null, lat: null, lng: null, mapsLink: '' };
     } else if (v === 'ZONE_2') {
       deliveryZoneState = { zone: 'ZONE_2', gpsVerified: false, distanceKm: null, lat: null, lng: null, mapsLink: '' };
     } else {
@@ -3343,7 +3352,7 @@
     const pill = document.getElementById('geoStatusPill');
     const sel = document.getElementById('deliveryZoneSelect');
     const chk = document.getElementById('tokapalConfirm');
-    if (sel && ['ZONE_1', 'ZONE_2', 'SELF_PICKUP'].includes(deliveryZoneState.zone)) {
+    if (sel && ['ZONE_1', 'ZONE_2', 'ZONE_3', 'SELF_PICKUP'].includes(deliveryZoneState.zone)) {
       sel.value = deliveryZoneState.zone;
     }
     if (!pill) return;
@@ -3351,17 +3360,26 @@
     if (deliveryZoneState.zone === 'ZONE_1') {
       if (deliveryZoneState.gpsVerified) {
         pill.className = 'geo-status-pill ok';
-        pill.innerHTML = `✅ <strong>GPS वेरिफाइड (${dTxt})</strong> — ज़ोन 1 (तोकापाल लोकल): ₹100+ फ्री डिलीवरी, नीचे ₹10 • COD व UPI चालू।`;
+        pill.innerHTML = `✅ <strong>GPS वेरिफाइड (${dTxt})</strong> — ज़ोन 1 (0–2 km): ₹100+ फ्री डिलीवरी, नीचे ₹5 • COD व UPI चालू।`;
         if (chk) chk.checked = true;
       } else {
         pill.className = 'geo-status-pill info';
-        pill.innerHTML = `🟢 <strong>तोकापाल लोकल (0–5 km)</strong> चुना गया (बिना GPS — कन्फर्मेशन के लिए कॉल आ सकता है)।`;
+        pill.innerHTML = `🟢 <strong>तोकापाल बाज़ार (0–2 km)</strong> — ₹100+ फ्री, नीचे ₹5 (बिना GPS — कन्फर्मेशन कॉल आ सकता है)।`;
       }
     } else if (deliveryZoneState.zone === 'ZONE_2') {
+      if (deliveryZoneState.gpsVerified) {
+        pill.className = 'geo-status-pill ok';
+        pill.innerHTML = `✅ <strong>GPS वेरिफाइड (${dTxt})</strong> — ज़ोन 2 (2–5 km): ₹150+ फ्री डिलीवरी, नीचे ₹10 • COD व UPI चालू।`;
+        if (chk) chk.checked = true;
+      } else {
+        pill.className = 'geo-status-pill info';
+        pill.innerHTML = `🔵 <strong>आस-पास के पारा/गाँव (2–5 km)</strong> — ₹150+ फ्री, नीचे ₹10 • COD व UPI चालू।`;
+      }
+    } else if (deliveryZoneState.zone === 'ZONE_3') {
       pill.className = 'geo-status-pill warn';
       pill.innerHTML = deliveryZoneState.gpsVerified
-        ? `✅ <strong>GPS वेरिफाइड (${dTxt})</strong> — ज़ोन 2 (5–10 km): ₹30 डिलीवरी (₹300+ पर फ्री) • सिर्फ़ UPI पेमेंट उपलब्ध।`
-        : `🟡 <strong>आस-पास के गाँव (5–10 km)</strong> — ₹30 डिलीवरी (₹300+ पर फ्री) • सिर्फ़ UPI पेमेंट उपलब्ध।`;
+        ? `✅ <strong>GPS वेरिफाइड (${dTxt})</strong> — ज़ोन 3 (5–10 km): ₹30 डिलीवरी (₹300+ पर फ्री) • सिर्फ़ UPI पेमेंट उपलब्ध।`
+        : `🟡 <strong>दूर के क्षेत्र (5–10 km)</strong> — ₹30 डिलीवरी (₹300+ पर फ्री) • सिर्फ़ UPI पेमेंट उपलब्ध।`;
       if (deliveryZoneState.gpsVerified && chk) chk.checked = true;
     } else if (deliveryZoneState.zone === 'SELF_PICKUP') {
       pill.className = 'geo-status-pill ok';
@@ -3455,10 +3473,12 @@
     if (subtotal > 0) {
       if (deliveryZoneState.zone === 'SELF_PICKUP') {
         deliveryFee = 0;
+      } else if (deliveryZoneState.zone === 'ZONE_3') {
+        deliveryFee = subtotal < ZONE_3_FREE_MIN ? ZONE_3_DELIVERY_FEE : 0;
       } else if (deliveryZoneState.zone === 'ZONE_2') {
         deliveryFee = subtotal < ZONE_2_FREE_MIN ? ZONE_2_DELIVERY_FEE : 0;
       } else {
-        deliveryFee = subtotal < FREE_DELIVERY_MIN ? SMALL_ORDER_DELIVERY_FEE : 0;
+        deliveryFee = subtotal < ZONE_1_FREE_MIN ? ZONE_1_DELIVERY_FEE : 0;
       }
     }
     const totalAmt = Math.round((subtotal + deliveryFee) * 100) / 100;
@@ -3987,7 +4007,7 @@
       hint.textContent = '✅ फ्री होम डिलीवरी अनलॉक (₹0 • केवल प्रीपेड UPI)';
       hint.className = 'bar-hint ok';
     } else {
-      hint.textContent = `🚚 ₹${deliveryFee} डिलीवरी चार्ज जुड़ा • ₹${FREE_DELIVERY_MIN - subtotal} और जोड़कर फ्री डिलीवरी पाएँ`;
+      const _zMin = deliveryZoneState.zone === 'ZONE_3' ? ZONE_3_FREE_MIN : (deliveryZoneState.zone === 'ZONE_2' ? ZONE_2_FREE_MIN : ZONE_1_FREE_MIN); hint.textContent = `🚚 ₹${deliveryFee} डिलीवरी चार्ज जुड़ा • ₹${Math.max(0, Math.round((_zMin - subtotal) * 100) / 100)} और जोड़कर फ्री डिलीवरी पाएँ`;
       hint.className = 'bar-hint';
     }
   }
@@ -4501,7 +4521,7 @@
       }).join('');
     }
 
-    const activeFreeMin = deliveryZoneState.zone === 'ZONE_2' ? ZONE_2_FREE_MIN : FREE_DELIVERY_MIN;
+    const activeFreeMin = deliveryZoneState.zone === 'ZONE_3' ? ZONE_3_FREE_MIN : (deliveryZoneState.zone === 'ZONE_2' ? ZONE_2_FREE_MIN : ZONE_1_FREE_MIN);
     const pct = deliveryZoneState.zone === 'SELF_PICKUP' ? 100 : Math.min(100, Math.round((subtotal / activeFreeMin) * 100));
     document.getElementById('ruleFill').style.width = pct + '%';
     document.getElementById('modalTotalAmt').textContent = '₹' + totalAmt;
@@ -4554,9 +4574,9 @@
       payBtn.disabled = false;
       manBtn.disabled = false;
     } else {
-      const rem = FREE_DELIVERY_MIN - subtotal;
+      const rem = Math.max(0, Math.round((activeFreeMin - subtotal) * 100) / 100);
       ruleBox.className = 'rule-box warn';
-      ruleText.textContent = `🚚 ₹${SMALL_ORDER_DELIVERY_FEE} delivery fee applies under ₹100. Add ₹${rem} more for FREE delivery!`;
+      ruleText.textContent = `🚚 ₹${deliveryFee} delivery fee applies under ₹${activeFreeMin}. Add ₹${rem} more for FREE delivery!`;
       if (podBtn) podBtn.disabled = false;
       payBtn.disabled = false;
       manBtn.disabled = false;
@@ -4614,8 +4634,8 @@
         deliveryZoneState.zone === 'SELF_PICKUP'
           ? '[🏪 SELF-PICKUP: दुकान से खुद लेंगे]'
           : (deliveryZoneState.gpsVerified
-              ? `[📍 GPS Verified: ${deliveryZoneState.distanceKm} km • ${deliveryZoneState.zone === 'ZONE_2' ? 'Zone 2 (5-10km)' : 'Zone 1 (0-5km)'} | Map: ${deliveryZoneState.mapsLink}]`
-              : `[⚠️ बिना GPS • ${deliveryZoneState.zone === 'ZONE_2' ? 'Zone 2 (5-10km)' : 'Zone 1 (0-5km)'} • कॉल कन्फर्म करें]`)
+              ? `[📍 GPS Verified: ${deliveryZoneState.distanceKm} km • ${deliveryZoneState.zone === 'ZONE_3' ? 'Zone 3 (5-10km)' : (deliveryZoneState.zone === 'ZONE_2' ? 'Zone 2 (2-5km)' : 'Zone 1 (0-2km)')} | Map: ${deliveryZoneState.mapsLink}]`
+              : `[⚠️ बिना GPS • ${deliveryZoneState.zone === 'ZONE_3' ? 'Zone 3 (5-10km)' : (deliveryZoneState.zone === 'ZONE_2' ? 'Zone 2 (2-5km)' : 'Zone 1 (0-2km)')} • कॉल कन्फर्म करें]`)
       ].filter(Boolean).join(' '),
       deliveryZone: deliveryZoneState.zone,
       distanceKm: deliveryZoneState.distanceKm,
@@ -4633,7 +4653,7 @@
   }
 
   function placePayOnDeliveryOrder() {
-    if (deliveryZoneState.zone === 'ZONE_2') {
+    if (deliveryZoneState.zone === 'ZONE_3') {
       alert('⚠️ 5–10 km दूर के एरिया के लिए Cash on Delivery उपलब्ध नहीं है। कृपया UPI पेमेंट चुनें या दुकान से Self-Pickup लें।');
       return;
     }
