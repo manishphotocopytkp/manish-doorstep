@@ -2215,10 +2215,10 @@
         </div>
         <div id="geoVerifyBox" class="geo-verify-card">
           <div class="geo-verify-hdr">
-            <span class="geo-verify-title">📍 डिलीवरी एरिया जाँच (गांधी चौक से 10 km)</span>
-            <button type="button" id="geoCheckBtn" class="geo-gps-btn" onclick="checkCustomerGpsLocation()">📍 GPS लोकेशन जाँचें</button>
+            <span class="geo-verify-title">📍 Delivery Area / डिलीवरी एरिया (10 km)</span>
+            <button type="button" id="geoCheckBtn" class="geo-gps-btn" onclick="checkCustomerGpsLocation()">📍 Check Location / लोकेशन चेक</button>
           </div>
-          <div id="geoStatusPill" class="geo-status-pill info">सही डिलीवरी चार्ज जानने के लिए ऊपर <strong>"📍 GPS लोकेशन जाँचें"</strong> दबाएँ, या नीचे अपना एरिया चुनें।</div>
+          <div id="geoStatusPill" class="geo-status-pill info">सही डिलीवरी चार्ज जानने के लिए ऊपर <strong>"📍 Check Location / लोकेशन चेक"</strong> दबाएँ, या नीचे अपना एरिया चुनें।</div>
           <select id="deliveryZoneSelect" class="geo-zone-select" onchange="onManualZoneSelectChange(this.value)">
             <option value="ZONE_1">🟢 तोकापाल लोकल (0–5 km) — ₹100+ फ्री (नीचे ₹10) • COD &amp; UPI</option>
             <option value="ZONE_2">🟡 आस-पास के गाँव (5–10 km) — ₹300+ फ्री (नीचे ₹30) • सिर्फ़ UPI</option>
@@ -3373,9 +3373,43 @@
     }
   }
 
+  window.onNativeLocationResult = function(ok, lat, lng, errCode) {
+    const btn = document.getElementById('geoCheckBtn');
+    const pill = document.getElementById('geoStatusPill');
+    if (ok && Number.isFinite(Number(lat)) && Number.isFinite(Number(lng))) {
+      if (btn) { btn.disabled = false; btn.textContent = '📍 Re-check / फिर जाँचें'; }
+      applyGpsCoordinates(Number(lat), Number(lng));
+      return;
+    }
+    if (btn) { btn.disabled = false; btn.textContent = '📍 Check Location / लोकेशन चेक'; }
+    if (pill) {
+      pill.className = 'geo-status-pill warn';
+      if (errCode === 'GPS_OFF') {
+        pill.innerHTML = '⚠️ फ़ोन का Location (GPS) बंद है — कृपया ऊपर से Location ऑन करके फिर दबाएँ, या नीचे से एरिया चुनें।';
+      } else if (errCode === 'PERMISSION_DENIED') {
+        pill.innerHTML = '⚠️ लोकेशन परमिशन नहीं मिली — कृपया ऐप को Location परमिशन दें या नीचे से अपना एरिया चुनें।';
+      } else {
+        pill.innerHTML = '⚠️ GPS लोकेशन नहीं मिल पाई — कृपया फ़ोन का GPS ऑन करें या नीचे से अपना एरिया चुनें।';
+      }
+    }
+  };
+
   function checkCustomerGpsLocation() {
     const btn = document.getElementById('geoCheckBtn');
     const pill = document.getElementById('geoStatusPill');
+    if (window.AndroidLocation && typeof window.AndroidLocation.requestLocation === 'function') {
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ Checking... / जाँच रहे हैं...'; }
+      if (pill) {
+        pill.className = 'geo-status-pill info';
+        pill.innerHTML = '📡 फ़ोन के GPS से दूरी जाँची जा रही है...';
+      }
+      try {
+        window.AndroidLocation.requestLocation();
+      } catch (e) {
+        window.onNativeLocationResult(false, 0, 0, 'ERROR');
+      }
+      return;
+    }
     if (typeof navigator === 'undefined' || !navigator.geolocation) {
       if (pill) {
         pill.className = 'geo-status-pill warn';
@@ -3383,14 +3417,14 @@
       }
       return;
     }
-    if (btn) { btn.disabled = true; btn.textContent = '⏳ जाँच रहे हैं...'; }
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ Checking... / जाँच रहे हैं...'; }
     navigator.geolocation.getCurrentPosition(
       (pos) => {
-        if (btn) { btn.disabled = false; btn.textContent = '📍 फिर से जाँचें'; }
+        if (btn) { btn.disabled = false; btn.textContent = '📍 Re-check / फिर जाँचें'; }
         applyGpsCoordinates(pos.coords.latitude, pos.coords.longitude);
       },
       (err) => {
-        if (btn) { btn.disabled = false; btn.textContent = '📍 GPS लोकेशन जाँचें'; }
+        if (btn) { btn.disabled = false; btn.textContent = '📍 Check Location / लोकेशन चेक'; }
         if (pill) {
           pill.className = 'geo-status-pill warn';
           pill.innerHTML = '⚠️ लोकेशन परमिशन नहीं मिली या GPS बंद है — कृपया फ़ोन का GPS ऑन करें या नीचे से अपना एरिया चुनें।';
